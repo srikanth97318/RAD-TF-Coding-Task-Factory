@@ -1,0 +1,210 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "items": [
+    {
+      "base_commit_scope": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "evidence": [
+        {
+          "absent": true,
+          "matches": [],
+          "scope": [
+            "source",
+            "tests",
+            "documentation",
+            "public API inventory"
+          ],
+          "term": "output_events"
+        },
+        {
+          "absent": true,
+          "matches": [],
+          "scope": [
+            "source",
+            "tests",
+            "documentation",
+            "public API inventory"
+          ],
+          "term": "output event timeline"
+        },
+        {
+          "absent": true,
+          "matches": [],
+          "scope": [
+            "source",
+            "tests",
+            "documentation",
+            "public API inventory"
+          ],
+          "term": "StreamEvent"
+        }
+      ],
+      "human_review_required": false,
+      "status": "verified absent in inspected scope",
+      "task_id": "CLICK-P3-001"
+    },
+    {
+      "base_commit_scope": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "evidence": [
+        {
+          "absent": true,
+          "matches": [],
+          "scope": [
+            "source",
+            "tests",
+            "documentation",
+            "public API inventory"
+          ],
+          "term": "resolution_trace"
+        },
+        {
+          "absent": true,
+          "matches": [],
+          "scope": [
+            "source",
+            "tests",
+            "documentation",
+            "public API inventory"
+          ],
+          "term": "parameter resolution trace"
+        },
+        {
+          "absent": true,
+          "matches": [],
+          "scope": [
+            "source",
+            "tests",
+            "documentation",
+            "public API inventory"
+          ],
+          "term": "ParameterResolution"
+        }
+      ],
+      "human_review_required": false,
+      "status": "verified absent in inspected scope",
+      "task_id": "CLICK-P3-002"
+    },
+    {
+      "base_commit_scope": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "evidence": [
+        {
+          "absent": true,
+          "matches": [],
+          "scope": [
+            "source",
+            "tests",
+            "documentation",
+            "public API inventory"
+          ],
+          "term": "CompletionItem priority"
+        },
+        {
+          "absent": true,
+          "matches": [],
+          "scope": [
+            "source",
+            "tests",
+            "documentation",
+            "public API inventory"
+          ],
+          "term": "completion_priority"
+        },
+        {
+          "absent": true,
+          "matches": [],
+          "scope": [
+            "source",
+            "tests",
+            "documentation",
+            "public API inventory"
+          ],
+          "term": "sort_completion"
+        }
+      ],
+      "human_review_required": false,
+      "status": "verified absent in inspected scope",
+      "task_id": "CLICK-P3-003"
+    },
+    {
+      "base_commit_scope": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "evidence": [
+        {
+          "absent": true,
+          "matches": [],
+          "scope": [
+            "source",
+            "tests",
+            "documentation",
+            "public API inventory"
+          ],
+          "term": "retry policy"
+        },
+        {
+          "absent": true,
+          "matches": [],
+          "scope": [
+            "source",
+            "tests",
+            "documentation",
+            "public API inventory"
+          ],
+          "term": "max_retries"
+        },
+        {
+          "absent": true,
+          "matches": [],
+          "scope": [
+            "source",
+            "tests",
+            "documentation",
+            "public API inventory"
+          ],
+          "term": "prompt_retry"
+        }
+      ],
+      "human_review_required": false,
+      "status": "verified absent in inspected scope",
+      "task_id": "CLICK-P3-004"
+    },
+    {
+      "base_commit_scope": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "evidence": [
+        {
+          "absent": true,
+          "matches": [],
+          "scope": [
+            "source",
+            "tests",
+            "documentation",
+            "public API inventory"
+          ],
+          "term": "ProgressBar snapshot"
+        },
+        {
+          "absent": true,
+          "matches": [],
+          "scope": [
+            "source",
+            "tests",
+            "documentation",
+            "public API inventory"
+          ],
+          "term": "progress_snapshot"
+        },
+        {
+          "absent": true,
+          "matches": [],
+          "scope": [
+            "source",
+            "tests",
+            "documentation",
+            "public API inventory"
+          ],
+          "term": "snapshot_progress"
+        }
+      ],
+      "human_review_required": false,
+      "status": "verified absent in inspected scope",
+      "task_id": "CLICK-P3-005"
+    }
+  ]
+}

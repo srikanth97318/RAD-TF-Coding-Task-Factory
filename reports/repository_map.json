@@ -1,0 +1,1110 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "components": {
+    "Commands and groups": [
+      "src/click/core.py",
+      "src/click/decorators.py"
+    ],
+    "Compatibility": [
+      "src/click/_compat.py",
+      "src/click/_winconsole.py"
+    ],
+    "Context": [
+      "src/click/core.py",
+      "src/click/globals.py"
+    ],
+    "Exceptions": [
+      "src/click/exceptions.py"
+    ],
+    "File handling": [
+      "src/click/_compat.py",
+      "src/click/utils.py"
+    ],
+    "Formatting": [
+      "src/click/formatting.py"
+    ],
+    "Parameters and types": [
+      "src/click/types.py"
+    ],
+    "Prompts": [
+      "src/click/_termui_impl.py",
+      "src/click/termui.py"
+    ],
+    "Shell completion": [
+      "src/click/parser.py",
+      "src/click/shell_completion.py"
+    ],
+    "Testing utilities": [
+      "src/click/testing.py"
+    ]
+  },
+  "module_count": 76,
+  "modules": [
+    {
+      "file": "src/click/__init__.py",
+      "imports": [
+        ".core",
+        ".decorators",
+        ".exceptions",
+        ".formatting",
+        ".globals",
+        ".parser",
+        ".termui",
+        ".types",
+        ".utils",
+        "__future__",
+        "importlib.metadata",
+        "warnings"
+      ],
+      "name": "click",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "src/click/_compat.py",
+      "imports": [
+        "._winconsole",
+        "__future__",
+        "codecs",
+        "collections.abc",
+        "errno",
+        "io",
+        "locale",
+        "os",
+        "random",
+        "re",
+        "sys",
+        "types",
+        "typing",
+        "weakref"
+      ],
+      "name": "click._compat",
+      "parse_error": null,
+      "symbol_count": 50
+    },
+    {
+      "file": "src/click/_termui_impl.py",
+      "imports": [
+        "._compat",
+        ".exceptions",
+        ".utils",
+        "__future__",
+        "collections.abc",
+        "contextlib",
+        "gettext",
+        "io",
+        "math",
+        "msvcrt",
+        "operator",
+        "os",
+        "pathlib",
+        "shlex",
+        "shutil",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "termios",
+        "time",
+        "tty",
+        "types",
+        "typing",
+        "urllib.parse",
+        "webbrowser"
+      ],
+      "name": "click._termui_impl",
+      "parse_error": null,
+      "symbol_count": 44
+    },
+    {
+      "file": "src/click/_textwrap.py",
+      "imports": [
+        "._compat",
+        "__future__",
+        "collections.abc",
+        "contextlib",
+        "textwrap"
+      ],
+      "name": "click._textwrap",
+      "parse_error": null,
+      "symbol_count": 6
+    },
+    {
+      "file": "src/click/_utils.py",
+      "imports": [
+        "__future__",
+        "enum",
+        "typing"
+      ],
+      "name": "click._utils",
+      "parse_error": null,
+      "symbol_count": 9
+    },
+    {
+      "file": "src/click/_winconsole.py",
+      "imports": [
+        "._compat",
+        "__future__",
+        "collections.abc",
+        "ctypes",
+        "ctypes.wintypes",
+        "gettext",
+        "io",
+        "msvcrt",
+        "sys",
+        "time",
+        "typing",
+        "typing_extensions"
+      ],
+      "name": "click._winconsole",
+      "parse_error": null,
+      "symbol_count": 32
+    },
+    {
+      "file": "src/click/core.py",
+      "imports": [
+        ".",
+        "._utils",
+        ".decorators",
+        ".exceptions",
+        ".formatting",
+        ".globals",
+        ".parser",
+        ".shell_completion",
+        ".termui",
+        ".utils",
+        "__future__",
+        "abc",
+        "click.shell_completion",
+        "collections",
+        "collections.abc",
+        "contextlib",
+        "enum",
+        "errno",
+        "functools",
+        "gettext",
+        "inspect",
+        "itertools",
+        "os",
+        "sys",
+        "types",
+        "typing",
+        "typing_extensions",
+        "warnings"
+      ],
+      "name": "click.core",
+      "parse_error": null,
+      "symbol_count": 157
+    },
+    {
+      "file": "src/click/decorators.py",
+      "imports": [
+        ".core",
+        ".globals",
+        ".utils",
+        "__future__",
+        "functools",
+        "gettext",
+        "importlib.metadata",
+        "inspect",
+        "typing",
+        "typing_extensions"
+      ],
+      "name": "click.decorators",
+      "parse_error": null,
+      "symbol_count": 25
+    },
+    {
+      "file": "src/click/exceptions.py",
+      "imports": [
+        "._compat",
+        ".core",
+        ".globals",
+        ".utils",
+        "__future__",
+        "collections.abc",
+        "difflib",
+        "gettext",
+        "typing"
+      ],
+      "name": "click.exceptions",
+      "parse_error": null,
+      "symbol_count": 35
+    },
+    {
+      "file": "src/click/formatting.py",
+      "imports": [
+        "._compat",
+        "._textwrap",
+        ".parser",
+        "__future__",
+        "collections.abc",
+        "contextlib",
+        "gettext",
+        "shutil"
+      ],
+      "name": "click.formatting",
+      "parse_error": null,
+      "symbol_count": 18
+    },
+    {
+      "file": "src/click/globals.py",
+      "imports": [
+        ".core",
+        "__future__",
+        "threading",
+        "typing"
+      ],
+      "name": "click.globals",
+      "parse_error": null,
+      "symbol_count": 6
+    },
+    {
+      "file": "src/click/parser.py",
+      "imports": [
+        "._utils",
+        ".core",
+        ".exceptions",
+        ".shell_completion",
+        "__future__",
+        "collections",
+        "collections.abc",
+        "gettext",
+        "typing",
+        "warnings"
+      ],
+      "name": "click.parser",
+      "parse_error": null,
+      "symbol_count": 25
+    },
+    {
+      "file": "src/click/shell_completion.py",
+      "imports": [
+        ".core",
+        ".utils",
+        "__future__",
+        "collections.abc",
+        "gettext",
+        "os",
+        "re",
+        "shlex",
+        "shutil",
+        "subprocess",
+        "typing",
+        "typing_extensions"
+      ],
+      "name": "click.shell_completion",
+      "parse_error": null,
+      "symbol_count": 45
+    },
+    {
+      "file": "src/click/termui.py",
+      "imports": [
+        ".",
+        "._compat",
+        "._termui_impl",
+        ".exceptions",
+        ".globals",
+        ".types",
+        ".utils",
+        "__future__",
+        "collections.abc",
+        "contextlib",
+        "getpass",
+        "gettext",
+        "inspect",
+        "io",
+        "itertools",
+        "os",
+        "re",
+        "sys",
+        "typing"
+      ],
+      "name": "click.termui",
+      "parse_error": null,
+      "symbol_count": 31
+    },
+    {
+      "file": "src/click/testing.py",
+      "imports": [
+        ".",
+        "._compat",
+        ".core",
+        "__future__",
+        "_typeshed",
+        "collections.abc",
+        "contextlib",
+        "io",
+        "os",
+        "pdb",
+        "shlex",
+        "shutil",
+        "sys",
+        "tempfile",
+        "types",
+        "typing",
+        "warnings"
+      ],
+      "name": "click.testing",
+      "parse_error": null,
+      "symbol_count": 42
+    },
+    {
+      "file": "src/click/types.py",
+      "imports": [
+        "._compat",
+        ".core",
+        ".exceptions",
+        ".shell_completion",
+        ".utils",
+        "__future__",
+        "abc",
+        "click.shell_completion",
+        "collections.abc",
+        "datetime",
+        "enum",
+        "gettext",
+        "operator",
+        "os",
+        "stat",
+        "sys",
+        "typing",
+        "typing_extensions",
+        "uuid"
+      ],
+      "name": "click.types",
+      "parse_error": null,
+      "symbol_count": 102
+    },
+    {
+      "file": "src/click/utils.py",
+      "imports": [
+        "._compat",
+        ".exceptions",
+        ".globals",
+        "__future__",
+        "collections.abc",
+        "errno",
+        "functools",
+        "gettext",
+        "glob",
+        "os",
+        "re",
+        "sys",
+        "textwrap",
+        "types",
+        "typing",
+        "typing_extensions",
+        "warnings"
+      ],
+      "name": "click.utils",
+      "parse_error": null,
+      "symbol_count": 35
+    },
+    {
+      "file": "tests/conftest.py",
+      "imports": [
+        "click.testing",
+        "pytest"
+      ],
+      "name": "tests.conftest",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/test_abort_interrupt.py",
+      "imports": [
+        "click",
+        "pytest",
+        "sys"
+      ],
+      "name": "tests.test_abort_interrupt",
+      "parse_error": null,
+      "symbol_count": 13
+    },
+    {
+      "file": "tests/test_arguments.py",
+      "imports": [
+        "click",
+        "click._utils",
+        "pytest",
+        "sys",
+        "unittest"
+      ],
+      "name": "tests.test_arguments",
+      "parse_error": null,
+      "symbol_count": 43
+    },
+    {
+      "file": "tests/test_basic.py",
+      "imports": [
+        "__future__",
+        "click",
+        "click._utils",
+        "enum",
+        "importlib.metadata",
+        "os",
+        "pytest"
+      ],
+      "name": "tests.test_basic",
+      "parse_error": null,
+      "symbol_count": 42
+    },
+    {
+      "file": "tests/test_chain.py",
+      "imports": [
+        "click",
+        "pytest",
+        "sys"
+      ],
+      "name": "tests.test_chain",
+      "parse_error": null,
+      "symbol_count": 10
+    },
+    {
+      "file": "tests/test_command_decorators.py",
+      "imports": [
+        "click",
+        "pytest"
+      ],
+      "name": "tests.test_command_decorators",
+      "parse_error": null,
+      "symbol_count": 5
+    },
+    {
+      "file": "tests/test_commands.py",
+      "imports": [
+        "click",
+        "optparse",
+        "pytest",
+        "re"
+      ],
+      "name": "tests.test_commands",
+      "parse_error": null,
+      "symbol_count": 28
+    },
+    {
+      "file": "tests/test_compat.py",
+      "imports": [
+        "__future__",
+        "click",
+        "click._compat",
+        "click._textwrap",
+        "pytest",
+        "re",
+        "sys"
+      ],
+      "name": "tests.test_compat",
+      "parse_error": null,
+      "symbol_count": 16
+    },
+    {
+      "file": "tests/test_context.py",
+      "imports": [
+        "click",
+        "click.core",
+        "click.decorators",
+        "contextlib",
+        "logging",
+        "pytest",
+        "types"
+      ],
+      "name": "tests.test_context",
+      "parse_error": null,
+      "symbol_count": 24
+    },
+    {
+      "file": "tests/test_custom_classes.py",
+      "imports": [
+        "click"
+      ],
+      "name": "tests.test_custom_classes",
+      "parse_error": null,
+      "symbol_count": 6
+    },
+    {
+      "file": "tests/test_defaults.py",
+      "imports": [
+        "click",
+        "click._utils",
+        "click.core",
+        "os",
+        "pytest"
+      ],
+      "name": "tests.test_defaults",
+      "parse_error": null,
+      "symbol_count": 18
+    },
+    {
+      "file": "tests/test_deprecations.py",
+      "imports": [
+        "click",
+        "click.core",
+        "click.parser",
+        "click.shell_completion",
+        "click.utils",
+        "importlib.metadata",
+        "pytest"
+      ],
+      "name": "tests.test_deprecations",
+      "parse_error": null,
+      "symbol_count": 4
+    },
+    {
+      "file": "tests/test_exceptions/__init__.py",
+      "imports": [],
+      "name": "tests.test_exceptions",
+      "parse_error": null,
+      "symbol_count": 0
+    },
+    {
+      "file": "tests/test_exceptions/test_FileError.py",
+      "imports": [
+        "click"
+      ],
+      "name": "tests.test_exceptions.test_FileError",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/test_formatting.py",
+      "imports": [
+        "click",
+        "click._compat",
+        "pytest"
+      ],
+      "name": "tests.test_formatting",
+      "parse_error": null,
+      "symbol_count": 23
+    },
+    {
+      "file": "tests/test_imports.py",
+      "imports": [
+        "click._compat",
+        "json",
+        "subprocess",
+        "sys"
+      ],
+      "name": "tests.test_imports",
+      "parse_error": null,
+      "symbol_count": 3
+    },
+    {
+      "file": "tests/test_info_dict.py",
+      "imports": [
+        "click.types",
+        "pytest"
+      ],
+      "name": "tests.test_info_dict",
+      "parse_error": null,
+      "symbol_count": 17
+    },
+    {
+      "file": "tests/test_normalization.py",
+      "imports": [
+        "click"
+      ],
+      "name": "tests.test_normalization",
+      "parse_error": null,
+      "symbol_count": 4
+    },
+    {
+      "file": "tests/test_options.py",
+      "imports": [
+        "click",
+        "click._utils",
+        "click.testing",
+        "contextlib",
+        "enum",
+        "os",
+        "pytest",
+        "re",
+        "sys",
+        "tempfile",
+        "typing"
+      ],
+      "name": "tests.test_options",
+      "parse_error": null,
+      "symbol_count": 120
+    },
+    {
+      "file": "tests/test_parser.py",
+      "imports": [
+        "click",
+        "click.parser",
+        "click.shell_completion",
+        "pytest"
+      ],
+      "name": "tests.test_parser",
+      "parse_error": null,
+      "symbol_count": 3
+    },
+    {
+      "file": "tests/test_shell_completion.py",
+      "imports": [
+        "click.core",
+        "click.shell_completion",
+        "click.types",
+        "collections.abc",
+        "io",
+        "pytest",
+        "textwrap",
+        "warnings"
+      ],
+      "name": "tests.test_shell_completion",
+      "parse_error": null,
+      "symbol_count": 42
+    },
+    {
+      "file": "tests/test_stream_lifecycle.py",
+      "imports": [
+        "__future__",
+        "click",
+        "click.testing",
+        "concurrent.futures",
+        "gc",
+        "io",
+        "logging",
+        "pytest",
+        "sys",
+        "threading"
+      ],
+      "name": "tests.test_stream_lifecycle",
+      "parse_error": null,
+      "symbol_count": 27
+    },
+    {
+      "file": "tests/test_termui.py",
+      "imports": [
+        "click",
+        "click._compat",
+        "click._termui_impl",
+        "click._utils",
+        "click.exceptions",
+        "contextlib",
+        "gc",
+        "io",
+        "os",
+        "pathlib",
+        "platform",
+        "pytest",
+        "shlex",
+        "shutil",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "time",
+        "unittest.mock"
+      ],
+      "name": "tests.test_termui",
+      "parse_error": null,
+      "symbol_count": 102
+    },
+    {
+      "file": "tests/test_testing.py",
+      "imports": [
+        "click",
+        "click.exceptions",
+        "click.testing",
+        "click.utils",
+        "faulthandler",
+        "io",
+        "logging",
+        "os",
+        "pdb",
+        "pytest",
+        "sys",
+        "tempfile",
+        "threading"
+      ],
+      "name": "tests.test_testing",
+      "parse_error": null,
+      "symbol_count": 38
+    },
+    {
+      "file": "tests/test_types/__init__.py",
+      "imports": [],
+      "name": "tests.test_types",
+      "parse_error": null,
+      "symbol_count": 0
+    },
+    {
+      "file": "tests/test_types/test_Choice.py",
+      "imports": [
+        "click"
+      ],
+      "name": "tests.test_types.test_Choice",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/test_types/test_File.py",
+      "imports": [
+        "click",
+        "pytest"
+      ],
+      "name": "tests.test_types.test_File",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/test_types/test_FloatRange.py",
+      "imports": [
+        "click",
+        "pytest"
+      ],
+      "name": "tests.test_types.test_FloatRange",
+      "parse_error": null,
+      "symbol_count": 3
+    },
+    {
+      "file": "tests/test_types/test_FuncParamType.py",
+      "imports": [
+        "click",
+        "pytest"
+      ],
+      "name": "tests.test_types.test_FuncParamType",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/test_types/test_IntRange.py",
+      "imports": [
+        "click",
+        "pytest"
+      ],
+      "name": "tests.test_types.test_IntRange",
+      "parse_error": null,
+      "symbol_count": 2
+    },
+    {
+      "file": "tests/test_types/test_ParamType.py",
+      "imports": [
+        "click",
+        "typing"
+      ],
+      "name": "tests.test_types.test_ParamType",
+      "parse_error": null,
+      "symbol_count": 2
+    },
+    {
+      "file": "tests/test_types/test_Path.py",
+      "imports": [
+        "click",
+        "os",
+        "pathlib",
+        "platform",
+        "pytest",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "typing"
+      ],
+      "name": "tests.test_types.test_Path",
+      "parse_error": null,
+      "symbol_count": 9
+    },
+    {
+      "file": "tests/test_types/test_convert_type.py",
+      "imports": [
+        "click",
+        "datetime",
+        "pytest",
+        "uuid"
+      ],
+      "name": "tests.test_types.test_convert_type",
+      "parse_error": null,
+      "symbol_count": 5
+    },
+    {
+      "file": "tests/test_utils/__init__.py",
+      "imports": [],
+      "name": "tests.test_utils",
+      "parse_error": null,
+      "symbol_count": 0
+    },
+    {
+      "file": "tests/test_utils/test_KeepOpenFile.py",
+      "imports": [
+        "click"
+      ],
+      "name": "tests.test_utils.test_KeepOpenFile",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/test_utils/test_LazyFile.py",
+      "imports": [
+        "click"
+      ],
+      "name": "tests.test_utils.test_LazyFile",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/test_utils/test__detect_program_name.py",
+      "imports": [
+        "click",
+        "pathlib",
+        "pytest"
+      ],
+      "name": "tests.test_utils.test__detect_program_name",
+      "parse_error": null,
+      "symbol_count": 3
+    },
+    {
+      "file": "tests/test_utils/test__expand_args.py",
+      "imports": [
+        "click",
+        "os"
+      ],
+      "name": "tests.test_utils.test__expand_args",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/test_utils/test_confirm.py",
+      "imports": [
+        "click"
+      ],
+      "name": "tests.test_utils.test_confirm",
+      "parse_error": null,
+      "symbol_count": 2
+    },
+    {
+      "file": "tests/test_utils/test_echo.py",
+      "imports": [
+        "click._compat",
+        "click._termui_impl",
+        "click.utils",
+        "io",
+        "pytest",
+        "sys"
+      ],
+      "name": "tests.test_utils.test_echo",
+      "parse_error": null,
+      "symbol_count": 6
+    },
+    {
+      "file": "tests/test_utils/test_echo_via_pager.py",
+      "imports": [
+        "click",
+        "click._compat",
+        "collections",
+        "contextlib",
+        "functools",
+        "os",
+        "pytest",
+        "subprocess",
+        "sys",
+        "unittest.mock"
+      ],
+      "name": "tests.test_utils.test_echo_via_pager",
+      "parse_error": null,
+      "symbol_count": 8
+    },
+    {
+      "file": "tests/test_utils/test_format_filename.py",
+      "imports": [
+        "click"
+      ],
+      "name": "tests.test_utils.test_format_filename",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/test_utils/test_make_default_short_help.py",
+      "imports": [
+        "click",
+        "pytest"
+      ],
+      "name": "tests.test_utils.test_make_default_short_help",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/test_utils/test_open_file.py",
+      "imports": [
+        "click",
+        "click._compat",
+        "os",
+        "pathlib",
+        "pytest",
+        "stat"
+      ],
+      "name": "tests.test_utils.test_open_file",
+      "parse_error": null,
+      "symbol_count": 8
+    },
+    {
+      "file": "tests/test_utils/test_prompt.py",
+      "imports": [
+        "click",
+        "click._compat",
+        "io",
+        "pytest",
+        "sys"
+      ],
+      "name": "tests.test_utils.test_prompt",
+      "parse_error": null,
+      "symbol_count": 6
+    },
+    {
+      "file": "tests/test_utils/test_sentinel.py",
+      "imports": [
+        "click",
+        "click._utils",
+        "copy",
+        "decimal",
+        "fractions",
+        "pickle",
+        "pytest"
+      ],
+      "name": "tests.test_utils.test_sentinel",
+      "parse_error": null,
+      "symbol_count": 3
+    },
+    {
+      "file": "tests/test_utils/test_style.py",
+      "imports": [
+        "click",
+        "pytest"
+      ],
+      "name": "tests.test_utils.test_style",
+      "parse_error": null,
+      "symbol_count": 4
+    },
+    {
+      "file": "tests/typing/typing_aliased_group.py",
+      "imports": [
+        "__future__",
+        "click",
+        "typing_extensions"
+      ],
+      "name": "tests.typing.typing_aliased_group",
+      "parse_error": null,
+      "symbol_count": 6
+    },
+    {
+      "file": "tests/typing/typing_confirmation_option.py",
+      "imports": [
+        "click",
+        "typing_extensions"
+      ],
+      "name": "tests.typing.typing_confirmation_option",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/typing/typing_edit.py",
+      "imports": [
+        "click",
+        "pathlib",
+        "typing_extensions"
+      ],
+      "name": "tests.typing.typing_edit",
+      "parse_error": null,
+      "symbol_count": 0
+    },
+    {
+      "file": "tests/typing/typing_group_kw_options.py",
+      "imports": [
+        "click",
+        "typing_extensions"
+      ],
+      "name": "tests.typing.typing_group_kw_options",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/typing/typing_help_option.py",
+      "imports": [
+        "click",
+        "typing_extensions"
+      ],
+      "name": "tests.typing.typing_help_option",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/typing/typing_options.py",
+      "imports": [
+        "click",
+        "typing_extensions"
+      ],
+      "name": "tests.typing.typing_options",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/typing/typing_password_option.py",
+      "imports": [
+        "click",
+        "codecs",
+        "typing_extensions"
+      ],
+      "name": "tests.typing.typing_password_option",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/typing/typing_path.py",
+      "imports": [
+        "click",
+        "os",
+        "pathlib",
+        "typing_extensions"
+      ],
+      "name": "tests.typing.typing_path",
+      "parse_error": null,
+      "symbol_count": 3
+    },
+    {
+      "file": "tests/typing/typing_progressbar.py",
+      "imports": [
+        "__future__",
+        "click",
+        "click._termui_impl",
+        "typing_extensions"
+      ],
+      "name": "tests.typing.typing_progressbar",
+      "parse_error": null,
+      "symbol_count": 3
+    },
+    {
+      "file": "tests/typing/typing_prompt.py",
+      "imports": [
+        "click",
+        "typing_extensions"
+      ],
+      "name": "tests.typing.typing_prompt",
+      "parse_error": null,
+      "symbol_count": 4
+    },
+    {
+      "file": "tests/typing/typing_simple_example.py",
+      "imports": [
+        "click",
+        "typing_extensions"
+      ],
+      "name": "tests.typing.typing_simple_example",
+      "parse_error": null,
+      "symbol_count": 1
+    },
+    {
+      "file": "tests/typing/typing_version_option.py",
+      "imports": [
+        "click",
+        "typing_extensions"
+      ],
+      "name": "tests.typing.typing_version_option",
+      "parse_error": null,
+      "symbol_count": 1
+    }
+  ],
+  "public_symbols": 1075,
+  "repository_name": "pallets/click",
+  "repository_url": "https://github.com/pallets/click",
+  "selected_tag": "8.5.1",
+  "symbol_count": 1345,
+  "test_count": 568
+}

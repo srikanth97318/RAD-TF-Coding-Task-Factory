@@ -1,0 +1,26 @@
+{
+  "repository": "pallets/click",
+  "tag": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "installation_command": "python -m pip install -e .",
+  "test_command": "python -m pytest -q",
+  "tests_collected_active_configuration": 2459,
+  "tests_collected_all": 33459,
+  "passed": 2434,
+  "failed": 0,
+  "skipped": 24,
+  "xfailed": 1,
+  "deselected_stress_tests": 31000,
+  "execution_duration_seconds": 5.99,
+  "wall_clock_duration_seconds": 8,
+  "python_version": "3.14.2",
+  "dependency_versions": {
+    "click": "8.5.1",
+    "pytest": "9.2.0",
+    "pip": "26.2.2",
+    "harbor": "0.25.0"
+  },
+  "exit_code": 0,
+  "result": "passed",
+  "notes": "The Click pyproject pytest addopts excludes stress tests with '-m not stress'. Pytest collected 33459 tests including stress tests; 2459 tests remained in the active configuration, with 31000 deselected."
+}

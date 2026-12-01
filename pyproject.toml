@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rad-tf"
+version = "0.1.0"
+description = "Repository-Aware Task Factory"
+requires-python = ">=3.10"
+dependencies = ["networkx>=3.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=9", "pytest-cov>=6"]
+
+[project.scripts]
+rad-tf = "rad_tf.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools.packages.find]
+include = ["rad_tf*"]

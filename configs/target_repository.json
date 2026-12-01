@@ -1,0 +1,18 @@
+{
+  "repository_name": "pallets/click",
+  "repository_url": "https://github.com/pallets/click",
+  "selected_tag": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "primary_language": "Python",
+  "test_framework": "pytest",
+  "installation_instructions": "From target_repositories/click, run: python -m pip install -e .",
+  "test_command": "cd target_repositories/click && python -m pytest -q",
+  "license": {
+    "name": "BSD-3-Clause",
+    "source": "target_repositories/click/LICENSE.txt",
+    "source_url": "https://github.com/pallets/click/blob/8.5.1/LICENSE.txt"
+  },
+  "selection_timestamp": "2026-12-01T03:24:29Z",
+  "selection_reason": "8.5.1 is a stable release tag; it is pinned to a complete release commit and is the latest available stable tag inspected from the upstream repository.",
+  "harbor_version_constraint": "0.25.*"
+}

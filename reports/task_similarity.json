@@ -1,0 +1,125 @@
+{
+  "formula": "mean(semantic, module, symbol, behavioral, dependency, test overlap)",
+  "pairs": [
+    {
+      "behavioral_overlap": 0.0,
+      "dependency_overlap": 0.0,
+      "duplicate": false,
+      "left_task_id": "CLICK-P3-001",
+      "module_overlap": 0.0,
+      "right_task_id": "CLICK-P3-002",
+      "semantic": 0.108108,
+      "symbol_overlap": 0.0,
+      "test_overlap": 0.0,
+      "weighted_similarity": 0.018018
+    },
+    {
+      "behavioral_overlap": 0.0,
+      "dependency_overlap": 0.0,
+      "duplicate": false,
+      "left_task_id": "CLICK-P3-001",
+      "module_overlap": 0.0,
+      "right_task_id": "CLICK-P3-003",
+      "semantic": 0.111111,
+      "symbol_overlap": 0.0,
+      "test_overlap": 0.0,
+      "weighted_similarity": 0.018519
+    },
+    {
+      "behavioral_overlap": 0.0,
+      "dependency_overlap": 0.0,
+      "duplicate": false,
+      "left_task_id": "CLICK-P3-001",
+      "module_overlap": 0.0,
+      "right_task_id": "CLICK-P3-004",
+      "semantic": 0.151515,
+      "symbol_overlap": 0.0,
+      "test_overlap": 0.0,
+      "weighted_similarity": 0.025253
+    },
+    {
+      "behavioral_overlap": 0.0,
+      "dependency_overlap": 0.0,
+      "duplicate": false,
+      "left_task_id": "CLICK-P3-001",
+      "module_overlap": 0.0,
+      "right_task_id": "CLICK-P3-005",
+      "semantic": 0.138889,
+      "symbol_overlap": 0.0,
+      "test_overlap": 0.0,
+      "weighted_similarity": 0.023148
+    },
+    {
+      "behavioral_overlap": 0.0,
+      "dependency_overlap": 0.0,
+      "duplicate": false,
+      "left_task_id": "CLICK-P3-002",
+      "module_overlap": 0.2,
+      "right_task_id": "CLICK-P3-003",
+      "semantic": 0.138889,
+      "symbol_overlap": 0.0,
+      "test_overlap": 0.0,
+      "weighted_similarity": 0.056481
+    },
+    {
+      "behavioral_overlap": 0.0,
+      "dependency_overlap": 0.0,
+      "duplicate": false,
+      "left_task_id": "CLICK-P3-002",
+      "module_overlap": 0.0,
+      "right_task_id": "CLICK-P3-004",
+      "semantic": 0.181818,
+      "symbol_overlap": 0.0,
+      "test_overlap": 0.0,
+      "weighted_similarity": 0.030303
+    },
+    {
+      "behavioral_overlap": 0.0,
+      "dependency_overlap": 0.0,
+      "duplicate": false,
+      "left_task_id": "CLICK-P3-002",
+      "module_overlap": 0.0,
+      "right_task_id": "CLICK-P3-005",
+      "semantic": 0.2,
+      "symbol_overlap": 0.0,
+      "test_overlap": 0.0,
+      "weighted_similarity": 0.033333
+    },
+    {
+      "behavioral_overlap": 0.0,
+      "dependency_overlap": 0.0,
+      "duplicate": false,
+      "left_task_id": "CLICK-P3-003",
+      "module_overlap": 0.0,
+      "right_task_id": "CLICK-P3-004",
+      "semantic": 0.117647,
+      "symbol_overlap": 0.0,
+      "test_overlap": 0.0,
+      "weighted_similarity": 0.019608
+    },
+    {
+      "behavioral_overlap": 0.0,
+      "dependency_overlap": 0.0,
+      "duplicate": false,
+      "left_task_id": "CLICK-P3-003",
+      "module_overlap": 0.0,
+      "right_task_id": "CLICK-P3-005",
+      "semantic": 0.138889,
+      "symbol_overlap": 0.0,
+      "test_overlap": 0.0,
+      "weighted_similarity": 0.023148
+    },
+    {
+      "behavioral_overlap": 0.0,
+      "dependency_overlap": 0.0,
+      "duplicate": false,
+      "left_task_id": "CLICK-P3-004",
+      "module_overlap": 1.0,
+      "right_task_id": "CLICK-P3-005",
+      "semantic": 0.147059,
+      "symbol_overlap": 0.0,
+      "test_overlap": 0.0,
+      "weighted_similarity": 0.191176
+    }
+  ]
+}

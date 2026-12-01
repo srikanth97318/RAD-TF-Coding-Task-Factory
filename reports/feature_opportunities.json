@@ -1,0 +1,120 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "candidates": [
+    {
+      "candidate_score": {
+        "components": {
+          "behavioral_distinctiveness": 14,
+          "implementation_feasibility": 15,
+          "novelty_evidence": 20,
+          "regression_risk": 8,
+          "repository_relevance": 16,
+          "scope_clarity": 10,
+          "testability": 17
+        },
+        "formula": "sum(novelty 20, feasibility 15, testability 17, relevance 16, distinctiveness 14, scope 10, low-risk 8)",
+        "passes": true,
+        "threshold": 75,
+        "total": 100
+      },
+      "feature_domain": "testing",
+      "novelty_status": "verified absent in inspected scope",
+      "rejected": false,
+      "rejection_reasons": [],
+      "repository_relevant": true,
+      "task_id": "CLICK-P3-001"
+    },
+    {
+      "candidate_score": {
+        "components": {
+          "behavioral_distinctiveness": 14,
+          "implementation_feasibility": 15,
+          "novelty_evidence": 20,
+          "regression_risk": 8,
+          "repository_relevance": 16,
+          "scope_clarity": 10,
+          "testability": 17
+        },
+        "formula": "sum(novelty 20, feasibility 15, testability 17, relevance 16, distinctiveness 14, scope 10, low-risk 8)",
+        "passes": true,
+        "threshold": 75,
+        "total": 100
+      },
+      "feature_domain": "context",
+      "novelty_status": "verified absent in inspected scope",
+      "rejected": false,
+      "rejection_reasons": [],
+      "repository_relevant": true,
+      "task_id": "CLICK-P3-002"
+    },
+    {
+      "candidate_score": {
+        "components": {
+          "behavioral_distinctiveness": 14,
+          "implementation_feasibility": 15,
+          "novelty_evidence": 20,
+          "regression_risk": 8,
+          "repository_relevance": 16,
+          "scope_clarity": 10,
+          "testability": 17
+        },
+        "formula": "sum(novelty 20, feasibility 15, testability 17, relevance 16, distinctiveness 14, scope 10, low-risk 8)",
+        "passes": true,
+        "threshold": 75,
+        "total": 100
+      },
+      "feature_domain": "shell-completion",
+      "novelty_status": "verified absent in inspected scope",
+      "rejected": false,
+      "rejection_reasons": [],
+      "repository_relevant": true,
+      "task_id": "CLICK-P3-003"
+    },
+    {
+      "candidate_score": {
+        "components": {
+          "behavioral_distinctiveness": 14,
+          "implementation_feasibility": 15,
+          "novelty_evidence": 20,
+          "regression_risk": 5,
+          "repository_relevance": 16,
+          "scope_clarity": 10,
+          "testability": 17
+        },
+        "formula": "sum(novelty 20, feasibility 15, testability 17, relevance 16, distinctiveness 14, scope 10, low-risk 8)",
+        "passes": true,
+        "threshold": 75,
+        "total": 97
+      },
+      "feature_domain": "prompting",
+      "novelty_status": "verified absent in inspected scope",
+      "rejected": false,
+      "rejection_reasons": [],
+      "repository_relevant": true,
+      "task_id": "CLICK-P3-004"
+    },
+    {
+      "candidate_score": {
+        "components": {
+          "behavioral_distinctiveness": 14,
+          "implementation_feasibility": 15,
+          "novelty_evidence": 20,
+          "regression_risk": 8,
+          "repository_relevance": 16,
+          "scope_clarity": 10,
+          "testability": 17
+        },
+        "formula": "sum(novelty 20, feasibility 15, testability 17, relevance 16, distinctiveness 14, scope 10, low-risk 8)",
+        "passes": true,
+        "threshold": 75,
+        "total": 100
+      },
+      "feature_domain": "progress",
+      "novelty_status": "verified absent in inspected scope",
+      "rejected": false,
+      "rejection_reasons": [],
+      "repository_relevant": true,
+      "task_id": "CLICK-P3-005"
+    }
+  ]
+}

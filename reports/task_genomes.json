@@ -1,0 +1,569 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "genomes": [
+    {
+      "acceptance_criteria": [
+        "Tests prove the expected behavior",
+        "Tests prove backward compatibility",
+        "Tests prove the declared edge cases"
+      ],
+      "affected_modules": [
+        "src/click/testing.py",
+        "tests/test_testing.py"
+      ],
+      "affected_symbols": [
+        "CliRunner.invoke",
+        "Result",
+        "StreamMixer",
+        "BytesIOCopy"
+      ],
+      "business_rules": [
+        "Existing output concatenation remains unchanged",
+        "Event order must follow observed writes",
+        "No host process credentials or network access"
+      ],
+      "candidate_score": {
+        "components": {
+          "behavioral_distinctiveness": 14,
+          "implementation_feasibility": 15,
+          "novelty_evidence": 20,
+          "regression_risk": 8,
+          "repository_relevance": 16,
+          "scope_clarity": 10,
+          "testability": 17
+        },
+        "formula": "sum(novelty 20, feasibility 15, testability 17, relevance 16, distinctiveness 14, scope 10, low-risk 8)",
+        "passes": true,
+        "threshold": 75,
+        "total": 100
+      },
+      "dependencies": [
+        "Result",
+        "StreamMixer",
+        "BytesIOCopy"
+      ],
+      "edge_cases": [
+        "empty streams",
+        "interleaved writes",
+        "binary writes",
+        "fd-level writes",
+        "exception interrupts"
+      ],
+      "expected_behavior": "CliRunner invocation results expose a read-only sequence of output events containing stream name, text, and sequence index while preserving existing output, stdout, and stderr behavior.",
+      "expected_patch_scope": "One testing module plus focused testing tests",
+      "feature_domain": "testing",
+      "input_output_patterns": [
+        "A write to stdout followed by stderr",
+        "text-only writes",
+        "captured fd writes"
+      ],
+      "novelty_evidence": {
+        "base_commit_scope": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "evidence": [
+          {
+            "absent": true,
+            "matches": [],
+            "scope": [
+              "source",
+              "tests",
+              "documentation",
+              "public API inventory"
+            ],
+            "term": "output_events"
+          },
+          {
+            "absent": true,
+            "matches": [],
+            "scope": [
+              "source",
+              "tests",
+              "documentation",
+              "public API inventory"
+            ],
+            "term": "output event timeline"
+          },
+          {
+            "absent": true,
+            "matches": [],
+            "scope": [
+              "source",
+              "tests",
+              "documentation",
+              "public API inventory"
+            ],
+            "term": "StreamEvent"
+          }
+        ],
+        "human_review_required": false,
+        "status": "verified absent in inspected scope",
+        "task_id": "CLICK-P3-001"
+      },
+      "problem_statement": "Add an ordered output-event timeline to CliRunner results so tests can distinguish stdout, stderr, and their write order.",
+      "risk_score": 2,
+      "state_transitions": [
+        "isolated streams -> writes -> mixer records events -> Result exposes timeline"
+      ],
+      "task_id": "CLICK-P3-001",
+      "test_characteristics": [
+        "unit tests for stream sequencing",
+        "empty stream tests",
+        "exception tests",
+        "fd capture tests"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Tests prove the expected behavior",
+        "Tests prove backward compatibility",
+        "Tests prove the declared edge cases"
+      ],
+      "affected_modules": [
+        "src/click/core.py",
+        "tests/test_context.py",
+        "tests/test_defaults.py"
+      ],
+      "affected_symbols": [
+        "Context",
+        "Context.to_info_dict",
+        "Context.get_parameter_source",
+        "Parameter.process_value"
+      ],
+      "business_rules": [
+        "Trace must not expose secrets or mutate values",
+        "Source precedence remains unchanged",
+        "Prompt and eager parameter behavior remain compatible"
+      ],
+      "candidate_score": {
+        "components": {
+          "behavioral_distinctiveness": 14,
+          "implementation_feasibility": 15,
+          "novelty_evidence": 20,
+          "regression_risk": 8,
+          "repository_relevance": 16,
+          "scope_clarity": 10,
+          "testability": 17
+        },
+        "formula": "sum(novelty 20, feasibility 15, testability 17, relevance 16, distinctiveness 14, scope 10, low-risk 8)",
+        "passes": true,
+        "threshold": 75,
+        "total": 100
+      },
+      "dependencies": [
+        "ParameterSource",
+        "Context.params",
+        "Context.default_map"
+      ],
+      "edge_cases": [
+        "UNSET values",
+        "callable defaults",
+        "eager options",
+        "missing sources",
+        "nested contexts"
+      ],
+      "expected_behavior": "Context provides a read-only resolution summary containing parameter name, source, raw value, processed value, and resolution stage; existing parameter processing behavior remains unchanged.",
+      "expected_patch_scope": "Core context and parameter processing plus focused context tests",
+      "feature_domain": "context",
+      "input_output_patterns": [
+        "CLI value",
+        "environment value",
+        "default_map value",
+        "callable default",
+        "prompt value"
+      ],
+      "novelty_evidence": {
+        "base_commit_scope": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "evidence": [
+          {
+            "absent": true,
+            "matches": [],
+            "scope": [
+              "source",
+              "tests",
+              "documentation",
+              "public API inventory"
+            ],
+            "term": "resolution_trace"
+          },
+          {
+            "absent": true,
+            "matches": [],
+            "scope": [
+              "source",
+              "tests",
+              "documentation",
+              "public API inventory"
+            ],
+            "term": "parameter resolution trace"
+          },
+          {
+            "absent": true,
+            "matches": [],
+            "scope": [
+              "source",
+              "tests",
+              "documentation",
+              "public API inventory"
+            ],
+            "term": "ParameterResolution"
+          }
+        ],
+        "human_review_required": false,
+        "status": "verified absent in inspected scope",
+        "task_id": "CLICK-P3-002"
+      },
+      "problem_statement": "Add a parameter-resolution trace API for Context so applications can inspect when and from which source each parameter value was determined.",
+      "risk_score": 3,
+      "state_transitions": [
+        "candidate discovery -> type conversion -> source recording -> process result"
+      ],
+      "task_id": "CLICK-P3-002",
+      "test_characteristics": [
+        "parameter-source precedence tests",
+        "dict and nested-context tests",
+        "trace immutability tests"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Tests prove the expected behavior",
+        "Tests prove backward compatibility",
+        "Tests prove the declared edge cases"
+      ],
+      "affected_modules": [
+        "src/click/shell_completion.py",
+        "src/click/core.py",
+        "tests/test_shell_completion.py"
+      ],
+      "affected_symbols": [
+        "CompletionItem",
+        "ShellComplete",
+        "Command.shell_complete",
+        "Parameter.shell_complete"
+      ],
+      "business_rules": [
+        "Missing priority has neutral default",
+        "Stable sorting preserves existing order",
+        "Custom shell formatters remain supported"
+      ],
+      "candidate_score": {
+        "components": {
+          "behavioral_distinctiveness": 14,
+          "implementation_feasibility": 15,
+          "novelty_evidence": 20,
+          "regression_risk": 8,
+          "repository_relevance": 16,
+          "scope_clarity": 10,
+          "testability": 17
+        },
+        "formula": "sum(novelty 20, feasibility 15, testability 17, relevance 16, distinctiveness 14, scope 10, low-risk 8)",
+        "passes": true,
+        "threshold": 75,
+        "total": 100
+      },
+      "dependencies": [
+        "CompletionItem",
+        "ShellComplete.complete"
+      ],
+      "edge_cases": [
+        "invalid priority types",
+        "duplicate values",
+        "unicode values",
+        "shell-specific formatting"
+      ],
+      "expected_behavior": "CompletionItem supports an optional priority number and shell-independent sorting helpers return higher-priority items first without reordering tied items.",
+      "expected_patch_scope": "Completion item and shell completion helpers plus shell tests",
+      "feature_domain": "shell-completion",
+      "input_output_patterns": [
+        "mixed priority values",
+        "ties",
+        "negative and zero priority",
+        "plain string completions"
+      ],
+      "novelty_evidence": {
+        "base_commit_scope": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "evidence": [
+          {
+            "absent": true,
+            "matches": [],
+            "scope": [
+              "source",
+              "tests",
+              "documentation",
+              "public API inventory"
+            ],
+            "term": "CompletionItem priority"
+          },
+          {
+            "absent": true,
+            "matches": [],
+            "scope": [
+              "source",
+              "tests",
+              "documentation",
+              "public API inventory"
+            ],
+            "term": "completion_priority"
+          },
+          {
+            "absent": true,
+            "matches": [],
+            "scope": [
+              "source",
+              "tests",
+              "documentation",
+              "public API inventory"
+            ],
+            "term": "sort_completion"
+          }
+        ],
+        "human_review_required": false,
+        "status": "verified absent in inspected scope",
+        "task_id": "CLICK-P3-003"
+      },
+      "problem_statement": "Add standard completion ranking metadata so custom completers can express deterministic priority while preserving existing value and help fields.",
+      "risk_score": 3,
+      "state_transitions": [
+        "completion collection -> priority normalization -> stable sort -> shell formatting"
+      ],
+      "task_id": "CLICK-P3-003",
+      "test_characteristics": [
+        "unit sorting tests",
+        "custom shell tests",
+        "backward-compatible item tests"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Tests prove the expected behavior",
+        "Tests prove backward compatibility",
+        "Tests prove the declared edge cases"
+      ],
+      "affected_modules": [
+        "src/click/termui.py",
+        "src/click/_termui_impl.py",
+        "tests/test_termui.py"
+      ],
+      "affected_symbols": [
+        "prompt",
+        "Prompt",
+        "confirm",
+        "Prompt.ask"
+      ],
+      "business_rules": [
+        "Default remains unlimited",
+        "Negative limits reject configuration",
+        "Interrupt and EOF preserve existing exceptions"
+      ],
+      "candidate_score": {
+        "components": {
+          "behavioral_distinctiveness": 14,
+          "implementation_feasibility": 15,
+          "novelty_evidence": 20,
+          "regression_risk": 5,
+          "repository_relevance": 16,
+          "scope_clarity": 10,
+          "testability": 17
+        },
+        "formula": "sum(novelty 20, feasibility 15, testability 17, relevance 16, distinctiveness 14, scope 10, low-risk 8)",
+        "passes": true,
+        "threshold": 75,
+        "total": 97
+      },
+      "dependencies": [
+        "Prompt",
+        "Abort",
+        "UsageError"
+      ],
+      "edge_cases": [
+        "zero retries",
+        "non-callable value_proc",
+        "hidden input",
+        "EOF",
+        "keyboard interrupt"
+      ],
+      "expected_behavior": "A prompt API accepts an optional maximum retry policy; invalid input retries within the limit, reports the configured validation error, and raises or returns according to policy without changing default prompt behavior.",
+      "expected_patch_scope": "Terminal prompt implementation plus focused prompt tests",
+      "feature_domain": "prompting",
+      "input_output_patterns": [
+        "valid first answer",
+        "invalid then valid answer",
+        "retry limit reached",
+        "EOF or interrupt"
+      ],
+      "novelty_evidence": {
+        "base_commit_scope": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "evidence": [
+          {
+            "absent": true,
+            "matches": [],
+            "scope": [
+              "source",
+              "tests",
+              "documentation",
+              "public API inventory"
+            ],
+            "term": "retry policy"
+          },
+          {
+            "absent": true,
+            "matches": [],
+            "scope": [
+              "source",
+              "tests",
+              "documentation",
+              "public API inventory"
+            ],
+            "term": "max_retries"
+          },
+          {
+            "absent": true,
+            "matches": [],
+            "scope": [
+              "source",
+              "tests",
+              "documentation",
+              "public API inventory"
+            ],
+            "term": "prompt_retry"
+          }
+        ],
+        "human_review_required": false,
+        "status": "verified absent in inspected scope",
+        "task_id": "CLICK-P3-004"
+      },
+      "problem_statement": "Add a validation retry policy to prompt helpers so applications can configure finite validation attempts and final behavior.",
+      "risk_score": 4,
+      "state_transitions": [
+        "read -> validate -> retry or finish -> abort/return"
+      ],
+      "task_id": "CLICK-P3-004",
+      "test_characteristics": [
+        "retry count tests",
+        "validation callback tests",
+        "EOF and Abort tests"
+      ]
+    },
+    {
+      "acceptance_criteria": [
+        "Tests prove the expected behavior",
+        "Tests prove backward compatibility",
+        "Tests prove the declared edge cases"
+      ],
+      "affected_modules": [
+        "src/click/_termui_impl.py",
+        "src/click/termui.py",
+        "tests/test_termui.py"
+      ],
+      "affected_symbols": [
+        "ProgressBar",
+        "progressbar",
+        "ProgressBar.render_progress"
+      ],
+      "business_rules": [
+        "Unknown length has no percentage",
+        "Elapsed time is monotonic",
+        "Rendering remains side-effect free in snapshot"
+      ],
+      "candidate_score": {
+        "components": {
+          "behavioral_distinctiveness": 14,
+          "implementation_feasibility": 15,
+          "novelty_evidence": 20,
+          "regression_risk": 8,
+          "repository_relevance": 16,
+          "scope_clarity": 10,
+          "testability": 17
+        },
+        "formula": "sum(novelty 20, feasibility 15, testability 17, relevance 16, distinctiveness 14, scope 10, low-risk 8)",
+        "passes": true,
+        "threshold": 75,
+        "total": 100
+      },
+      "dependencies": [
+        "ProgressBar",
+        "time",
+        "termui"
+      ],
+      "edge_cases": [
+        "iteration before start",
+        "exhausted iterator",
+        "nonzero starting pos",
+        "zero length",
+        "nested progress bars"
+      ],
+      "expected_behavior": "ProgressBar exposes a snapshot method and last-snapshot fields derived only from existing state, with no change to iteration, rendering, or hidden output behavior.",
+      "expected_patch_scope": "Progress implementation and terminal UI tests",
+      "feature_domain": "progress",
+      "input_output_patterns": [
+        "known length",
+        "unknown length",
+        "paused iteration",
+        "zero-length input"
+      ],
+      "novelty_evidence": {
+        "base_commit_scope": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+        "evidence": [
+          {
+            "absent": true,
+            "matches": [],
+            "scope": [
+              "source",
+              "tests",
+              "documentation",
+              "public API inventory"
+            ],
+            "term": "ProgressBar snapshot"
+          },
+          {
+            "absent": true,
+            "matches": [],
+            "scope": [
+              "source",
+              "tests",
+              "documentation",
+              "public API inventory"
+            ],
+            "term": "progress_snapshot"
+          },
+          {
+            "absent": true,
+            "matches": [],
+            "scope": [
+              "source",
+              "tests",
+              "documentation",
+              "public API inventory"
+            ],
+            "term": "snapshot_progress"
+          }
+        ],
+        "human_review_required": false,
+        "status": "verified absent in inspected scope",
+        "task_id": "CLICK-P3-005"
+      },
+      "problem_statement": "Add read-only progress snapshots for progressbar iterators so applications and tests can inspect current count, percentage, elapsed time, and completion state.",
+      "risk_score": 3,
+      "state_transitions": [
+        "init -> yield item -> increment -> snapshot -> finish"
+      ],
+      "task_id": "CLICK-P3-005",
+      "test_characteristics": [
+        "known and unknown length tests",
+        "snapshot immutability tests",
+        "zero-length tests"
+      ]
+    }
+  ],
+  "selection": {
+    "requested": 5,
+    "selected_count": 5,
+    "selected_task_ids": [
+      "CLICK-P3-001",
+      "CLICK-P3-002",
+      "CLICK-P3-003",
+      "CLICK-P3-005",
+      "CLICK-P3-004"
+    ],
+    "sufficient": true
+  }
+}
