@@ -1,0 +1,4 @@
+[
+  "tests/test_feature.py::test_to_info_dict_includes_metadata_snapshot",
+  "tests/test_feature.py::test_to_info_dict_default_shape_is_unchanged"
+]

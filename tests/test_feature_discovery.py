@@ -22,8 +22,8 @@ def git(repo, *args):
 
 
 def test_candidate_extraction():
-    assert len(CANDIDATES) == 5
-    assert len({item["task_id"] for item in CANDIDATES}) == 5
+    assert len(CANDIDATES) == 6
+    assert len({item["task_id"] for item in CANDIDATES}) == 6
     assert all(item["affected_modules"] for item in CANDIDATES)
 
 

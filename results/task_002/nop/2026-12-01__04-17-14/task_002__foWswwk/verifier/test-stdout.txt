@@ -1,0 +1,43 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+___________ test_parameter_resolution_trace_commandline_and_default ____________
+
+    def test_parameter_resolution_trace_commandline_and_default():
+        @click.command()
+        @click.option("--count", type=int, default=3)
+        def cli(count):
+            ctx = click.get_current_context()
+            trace = ctx.parameter_resolution_trace
+            assert trace["count"]["source"] == "COMMANDLINE"
+            assert trace["count"]["processed_value"] == 5
+    
+        result = CliRunner().invoke(cli, ["--count", "5"])
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result AttributeError("'Context' object has no attribute 'parameter_resolution_trace'")>.exit_code
+
+/tests/test_feature.py:15: AssertionError
+_________________ test_parameter_resolution_trace_default_map __________________
+
+    def test_parameter_resolution_trace_default_map():
+        @click.command()
+        @click.option("--name", default="base")
+        def cli(name):
+            ctx = click.get_current_context()
+            trace = ctx.get_parameter_resolution_trace()
+            assert trace["name"]["source"] == "DEFAULT_MAP"
+            assert trace["name"]["processed_value"] == "mapped"
+    
+        runner = CliRunner()
+        result = runner.invoke(cli, default_map={"name": "mapped"})
+>       assert result.exit_code == 0
+E       assert 1 == 0
+E        +  where 1 = <Result AttributeError("'Context' object has no attribute 'get_parameter_resolution_trace'")>.exit_code
+
+/tests/test_feature.py:29: AssertionError
+=========================== short test summary info ============================
+FAILED ../../tests/test_feature.py::test_parameter_resolution_trace_commandline_and_default
+FAILED ../../tests/test_feature.py::test_parameter_resolution_trace_default_map
+2 failed in 0.12s
+.                                                                        [100%]
+1 passed in 0.02s

@@ -1,0 +1,50 @@
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 9cf2314..687a241 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -83,24 +83,35 @@ class CompletionItem(t.Generic[_ValueT_co]):
+         shell support could use it.
+     """
+ 
+-    __slots__ = ("value", "type", "help", "_info")
++    __slots__ = ("value", "type", "help", "priority", "_info")
+ 
+     def __init__(
+         self,
+         value: _ValueT_co,
+         type: str = "plain",
+         help: str | None = None,
++        priority: int | float = 0,
+         **kwargs: t.Any,
+     ) -> None:
+         self.value: _ValueT_co = value
+         self.type: str = type
+         self.help: str | None = help
++        if isinstance(priority, bool) or not isinstance(priority, (int, float)):
++            raise TypeError("priority must be a number")
++        self.priority = priority
+         self._info = kwargs
+ 
+     def __getattr__(self, name: str) -> t.Any:
+         return self._info.get(name)
+ 
+ 
++def sort_completions(
++    items: t.Iterable[CompletionItem[t.Any]],
++) -> list[CompletionItem[t.Any]]:
++    """Return a stable, descending-priority copy of completion items."""
++    return sorted(items, key=lambda item: item.priority, reverse=True)
++
++
+ # Only Bash >= 4.4 has the nosort option.
+ _SOURCE_BASH = """\
+ %(complete_func)s() {
+@@ -380,7 +391,7 @@ class ShellComplete:
+         completion.
+         """
+         args, incomplete = self.get_completion_args()
+-        completions = self.get_completions(args, incomplete)
++        completions = sort_completions(self.get_completions(args, incomplete))
+         out = [self.format_completion(item) for item in completions]
+         return "\n".join(out)
+ 

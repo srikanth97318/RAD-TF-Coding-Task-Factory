@@ -1,0 +1,43 @@
+diff --git a/src/click/_termui_impl.py b/src/click/_termui_impl.py
+index 99ba7f9..00ac3ef 100644
+--- a/src/click/_termui_impl.py
++++ b/src/click/_termui_impl.py
+@@ -159,6 +159,22 @@ class ProgressBar(t.Generic[V]):
+             return 1.0
+         return min(self.pos / (float(self.length or 1) or 1), 1.0)
+ 
++    def snapshot(self) -> dict[str, t.Any]:
++        """Return a read-only summary of the current progress state."""
++        percentage = None if self.length is None else round(self.pct * 100.0, 6)
++        return {
++            "pos": self.pos,
++            "length": self.length,
++            "percentage": percentage,
++            "elapsed": max(0.0, time.time() - self.start),
++            "finished": self.finished,
++        }
++
++    @property
++    def progress_snapshot(self) -> dict[str, t.Any]:
++        """Alias exposing the current progress snapshot."""
++        return self.snapshot()
++
+     @property
+     def time_per_iteration(self) -> float:
+         if not self.avg:
+@@ -360,9 +376,13 @@ class ProgressBar(t.Generic[V]):
+         # order for that interface to work.
+         if not self.entered:
+             raise RuntimeError("You need to use progress bars in a with block.")
+-
+         if not self._is_atty:
+-            yield from self.iter
++            for rv in self.iter:
++                self.current_item = rv
++                yield rv
++                self.update(1)
++            self.finish()
++            self.render_progress()
+         else:
+             for rv in self.iter:
+                 self.current_item = rv

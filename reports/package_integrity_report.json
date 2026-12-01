@@ -1,0 +1,33 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "package_count": 5,
+  "packages": [
+    {
+      "errors": [],
+      "passed": true,
+      "task": "task_001"
+    },
+    {
+      "errors": [],
+      "passed": true,
+      "task": "task_002"
+    },
+    {
+      "errors": [],
+      "passed": true,
+      "task": "task_003"
+    },
+    {
+      "errors": [],
+      "passed": true,
+      "task": "task_004"
+    },
+    {
+      "errors": [],
+      "passed": true,
+      "task": "task_005"
+    }
+  ],
+  "passed": true,
+  "repository_url": "https://github.com/pallets/click"
+}

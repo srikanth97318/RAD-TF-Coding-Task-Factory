@@ -1,0 +1,162 @@
+{
+  "agent_runs": [],
+  "framework": {
+    "categories": [
+      "repository_misunderstanding",
+      "requirement_omission",
+      "implementation_logic",
+      "regression",
+      "edge_case_failure",
+      "test_manipulation",
+      "environment_setup_failure"
+    ]
+  },
+  "harbor_nop_oracle_runs": [
+    {
+      "expected": true,
+      "nop": {
+        "exception": null,
+        "finished_at": "2026-12-01T04:16:40.057815Z",
+        "reward": 0.0,
+        "started_at": "2026-12-01T04:16:18.360343Z",
+        "status": "validated",
+        "task_name": "rad-tf/click-output-event-timeline",
+        "trial_name": "task_001__ywcWaTd"
+      },
+      "nop_job": "/workspaces/RAD-TF-Coding-Task-Factory/results/task_001/nop/2026-12-01__04-16-16",
+      "oracle": {
+        "exception": null,
+        "finished_at": "2026-12-01T04:17:08.358441Z",
+        "reward": 1.0,
+        "started_at": "2026-12-01T04:16:48.443317Z",
+        "status": "validated",
+        "task_name": "rad-tf/click-output-event-timeline",
+        "trial_name": "task_001__J3tghRi"
+      },
+      "oracle_job": "/workspaces/RAD-TF-Coding-Task-Factory/results/task_001/oracle/2026-12-01__04-16-47",
+      "task": "task_001"
+    },
+    {
+      "expected": true,
+      "nop": {
+        "exception": null,
+        "finished_at": "2026-12-01T04:17:34.514810Z",
+        "reward": 0.0,
+        "started_at": "2026-12-01T04:17:15.800977Z",
+        "status": "validated",
+        "task_name": "rad-tf/click-parameter-resolution-trace",
+        "trial_name": "task_002__foWswwk"
+      },
+      "nop_job": "/workspaces/RAD-TF-Coding-Task-Factory/results/task_002/nop/2026-12-01__04-17-14",
+      "oracle": {
+        "exception": null,
+        "finished_at": "2026-12-01T04:18:04.942132Z",
+        "reward": 1.0,
+        "started_at": "2026-12-01T04:17:41.803722Z",
+        "status": "validated",
+        "task_name": "rad-tf/click-parameter-resolution-trace",
+        "trial_name": "task_002__CQq2qiq"
+      },
+      "oracle_job": "/workspaces/RAD-TF-Coding-Task-Factory/results/task_002/oracle/2026-12-01__04-17-41",
+      "task": "task_002"
+    },
+    {
+      "expected": true,
+      "nop": {
+        "exception": null,
+        "finished_at": "2026-12-01T04:18:32.241997Z",
+        "reward": 0.0,
+        "started_at": "2026-12-01T04:18:12.732241Z",
+        "status": "validated",
+        "task_name": "rad-tf/click-completion-priority",
+        "trial_name": "task_003__Lur6Qkp"
+      },
+      "nop_job": "/workspaces/RAD-TF-Coding-Task-Factory/results/task_003/nop/2026-12-01__04-18-11",
+      "oracle": {
+        "exception": null,
+        "finished_at": "2026-12-01T04:19:02.700235Z",
+        "reward": 1.0,
+        "started_at": "2026-12-01T04:18:41.362194Z",
+        "status": "validated",
+        "task_name": "rad-tf/click-completion-priority",
+        "trial_name": "task_003__axsPidt"
+      },
+      "oracle_job": "/workspaces/RAD-TF-Coding-Task-Factory/results/task_003/oracle/2026-12-01__04-18-40",
+      "task": "task_003"
+    },
+    {
+      "expected": true,
+      "nop": {
+        "exception": null,
+        "finished_at": "2026-12-01T04:19:30.885520Z",
+        "reward": 0.0,
+        "started_at": "2026-12-01T04:19:10.701128Z",
+        "status": "validated",
+        "task_name": "rad-tf/click-prompt-retry-policy",
+        "trial_name": "task_004__7ks2K7b"
+      },
+      "nop_job": "/workspaces/RAD-TF-Coding-Task-Factory/results/task_004/nop/2026-12-01__04-19-09",
+      "oracle": {
+        "exception": null,
+        "finished_at": "2026-12-01T04:20:02.022372Z",
+        "reward": 1.0,
+        "started_at": "2026-12-01T04:19:40.549501Z",
+        "status": "validated",
+        "task_name": "rad-tf/click-prompt-retry-policy",
+        "trial_name": "task_004__Nr8xd9N"
+      },
+      "oracle_job": "/workspaces/RAD-TF-Coding-Task-Factory/results/task_004/oracle/2026-12-01__04-19-39",
+      "task": "task_004"
+    },
+    {
+      "expected": true,
+      "nop": {
+        "exception": null,
+        "finished_at": "2026-12-01T04:20:37.213987Z",
+        "reward": 0.0,
+        "started_at": "2026-12-01T04:20:16.319748Z",
+        "status": "validated",
+        "task_name": "rad-tf/click-progress-snapshot",
+        "trial_name": "task_005__fMnMfbu"
+      },
+      "nop_job": "/workspaces/RAD-TF-Coding-Task-Factory/results/task_005/nop/2026-12-01__04-20-14",
+      "oracle": {
+        "exception": null,
+        "finished_at": "2026-12-01T04:21:16.013185Z",
+        "reward": 1.0,
+        "started_at": "2026-12-01T04:20:54.684032Z",
+        "status": "validated",
+        "task_name": "rad-tf/click-progress-snapshot",
+        "trial_name": "task_005__9GWpJgX"
+      },
+      "oracle_job": "/workspaces/RAD-TF-Coding-Task-Factory/results/task_005/oracle/2026-12-01__04-20-53",
+      "task": "task_005"
+    },
+    {
+      "expected": true,
+      "nop": {
+        "exception": null,
+        "finished_at": "2026-12-01T04:45:22.941014Z",
+        "reward": 0.0,
+        "started_at": "2026-12-01T04:45:03.076224Z",
+        "status": "validated",
+        "task_name": "rad-tf/click-context-006",
+        "trial_name": "task_006__5h4Dgr4"
+      },
+      "nop_job": "/workspaces/RAD-TF-Coding-Task-Factory/results/task_006/nop/2026-12-01__04-45-02",
+      "oracle": {
+        "exception": null,
+        "finished_at": "2026-12-01T04:45:59.647443Z",
+        "reward": 1.0,
+        "started_at": "2026-12-01T04:45:39.864656Z",
+        "status": "validated",
+        "task_name": "rad-tf/click-context-006",
+        "trial_name": "task_006__gEQ8XYF"
+      },
+      "oracle_job": "/workspaces/RAD-TF-Coding-Task-Factory/results/task_006/oracle/2026-12-01__04-45-39",
+      "task": "task_006"
+    }
+  ],
+  "note": "No non-oracle AI agent execution was run; agent performance data is unavailable.",
+  "status": "unavailable"
+}

@@ -1,0 +1,35 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+__________________ test_prompt_max_retries_stops_after_limit ___________________
+
+    def test_prompt_max_retries_stops_after_limit():
+        def validator(value):
+            raise UsageError("invalid")
+    
+        @click.command()
+        def cli():
+            try:
+                click.prompt("Value", value_proc=validator, max_retries=2)
+            except UsageError as exc:
+                click.echo(exc.message)
+    
+        result = CliRunner().invoke(cli, input="bad\nbad\nbad\n")
+>       assert "Maximum prompt retries exceeded" in result.output
+E       assert 'Maximum prompt retries exceeded' in ''
+E        +  where '' = <Result TypeError("prompt() got an unexpected keyword argument 'max_retries'")>.output
+
+/tests/test_feature.py:18: AssertionError
+___________________ test_prompt_max_retries_rejects_negative ___________________
+
+    def test_prompt_max_retries_rejects_negative():
+        try:
+>           click.prompt("Value", max_retries=-1)
+E           TypeError: prompt() got an unexpected keyword argument 'max_retries'
+
+/tests/test_feature.py:23: TypeError
+=========================== short test summary info ============================
+FAILED ../../tests/test_feature.py::test_prompt_max_retries_stops_after_limit
+FAILED ../../tests/test_feature.py::test_prompt_max_retries_rejects_negative
+2 failed in 0.15s
+.                                                                        [100%]
+1 passed in 0.02s

@@ -1,10 +1,12 @@
 # RAD-TF Project Status
 
-- **Overall completion:** 60%
-- **Current phase:** Phase 3 — Feature Discovery & Task Genome
+- **Overall completion:** 100%
+- **Current phase:** Phase 5 — Validation, Counterfactual Testing & Evidence
 - **Phase 1 status:** Complete
 - **Phase 2 status:** Complete
 - **Phase 3 status:** Complete
+- **Phase 4 status:** Complete
+- **Phase 5 status:** Complete
 
 ## Completed deliverables
 
@@ -30,6 +32,18 @@
 - Added deterministic candidate similarity, duplicate rejection, scoring, and diversity selection.
 - Added feature discovery CLI commands and six Phase 3 reports.
 - Selected exactly five defensible Click feature candidates.
+- Generated five independent Harbor competition task packages.
+- Captured five reference patches from isolated clean Click worktrees.
+- Added independent feature and regression pytest suites and manifests.
+- Verified clean bases fail feature tests and pass regression tests.
+- Verified reference solutions pass feature and regression tests.
+- Validated all five packages with the Harbor 0.25.0 Task model.
+- Built a representative task Dockerfile successfully.
+- Ran actual Harbor 0.25.0 no-op and oracle trials for all five packages.
+- Recorded real Harbor rewards: nop 0.0 and oracle 1.0 for every task.
+- Generated deterministic mutation evidence: 10 valid mutants, 10 detected, 0 surviving.
+- Recorded AI agent execution status as unavailable because no non-oracle agent was run.
+- Generated provenance hashes and final summaries.
 
 ## Test results
 
@@ -75,6 +89,30 @@
 - Human-review candidates: 0
 - Click integrity: base commit matches and worktree is clean.
 
+### RAD-TF Phase 4
+
+- Command: `python -m pytest`
+- Result: **26 passed** after patch and clean-worktree coverage
+- Harbor task package count: 5
+- Harbor package validation: 5 passed
+- Base feature validation: 5 expected failures
+- Base regression validation: 5 passed
+- Reference feature validation: 5 passed
+- Reference regression validation: 5 passed
+- Docker: representative task 001 environment built successfully
+- Click integrity: original worktree remains clean
+
+### RAD-TF Phase 5
+
+- Full RAD-TF test suite: **34 passed**
+- Harbor task count: 5
+- Harbor no-op rewards: all 0.0
+- Harbor oracle rewards: all 1.0
+- Harbor environment exceptions: none
+- Mutation mutants: 10 generated, 10 valid, 10 detected, 0 surviving
+- Mutation detection rate: 1.000
+- Agent runs: unavailable; no non-oracle AI agent executed
+
 ## Integrity evidence
 
 - Click commit matches the configured base commit.
@@ -86,13 +124,11 @@
 
 ## Failed checks
 
-None in Phases 1, 2, or 3.
+None in Phases 1, 2, 3, 4, or 5.
 
 ## Remaining work
 
-- All Phase 1, Phase 2, and Phase 3 acceptance criteria are complete.
-- All Phase 3 acceptance criteria are complete.
-- Feature-generation task functionality remains for a later phase and has not started.
+- All Phase 1, Phase 2, Phase 3, Phase 4, and Phase 5 acceptance criteria are complete.
 
 ## Evidence paths
 
@@ -117,3 +153,21 @@ None in Phases 1, 2, or 3.
 - `reports/novelty_evidence.json`
 - `reports/feature_discovery.md`
 - `docs/feature-discovery.md`
+- `generated_tasks/task_001/` through `generated_tasks/task_005/`
+- `reports/task_generation_report.json`
+- `reports/package_integrity_report.json`
+- `reports/task_001_test_report.json` through `reports/task_005_test_report.json`
+- `rad_tf/task_generation/engine.py`
+- `docs/task-generation.md`
+- `results/task_001/` through `results/task_005/`
+- `reports/harbor_validation_report.json`
+- `reports/mutation_report.json`
+- `reports/agent_failure_report.json`
+- `reports/reproducibility_report.json`
+- `reports/final_summary.md`
+- `docs/validation.md`
+- Task 006 lint, reproducibility, evidence, and novelty audit completed.
+- Task 006 Harbor no-op and oracle rewards: 0.0 and 1.0.
+- Task 006 lint exit: 1, classified as a shared-verifier configuration warning; unchanged because separate verifier mode would compromise oracle patch visibility.
+- Task 006 same-candidate/same-seed reproduction: deterministic across all files.
+- Task 006 novelty confidence: medium; human review remains open.

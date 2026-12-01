@@ -1,0 +1,4 @@
+[
+  "tests/test_feature.py::test_completion_priority_stable_sort",
+  "tests/test_feature.py::test_completion_priority_invalid_type"
+]

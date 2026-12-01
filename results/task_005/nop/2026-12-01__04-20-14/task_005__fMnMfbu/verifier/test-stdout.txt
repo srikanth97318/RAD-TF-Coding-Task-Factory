@@ -1,0 +1,29 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________ test_progress_snapshot_known_length ______________________
+
+    def test_progress_snapshot_known_length():
+        bar = click.progressbar(range(4), length=4, hidden=True)
+        with bar:
+            for item in bar:
+                if item == 2:
+>                   snapshot = bar.snapshot()
+                               ^^^^^^^^^^^^
+E                   AttributeError: 'ProgressBar' object has no attribute 'snapshot'
+
+/tests/test_feature.py:10: AttributeError
+____________________ test_progress_snapshot_unknown_length _____________________
+
+    def test_progress_snapshot_unknown_length():
+        bar = click.progressbar((item for item in [1, 2]), hidden=True)
+>       snapshot = bar.snapshot()
+                   ^^^^^^^^^^^^
+E       AttributeError: 'ProgressBar' object has no attribute 'snapshot'
+
+/tests/test_feature.py:20: AttributeError
+=========================== short test summary info ============================
+FAILED ../../tests/test_feature.py::test_progress_snapshot_known_length - Att...
+FAILED ../../tests/test_feature.py::test_progress_snapshot_unknown_length - A...
+2 failed in 0.12s
+.                                                                        [100%]
+1 passed in 0.04s

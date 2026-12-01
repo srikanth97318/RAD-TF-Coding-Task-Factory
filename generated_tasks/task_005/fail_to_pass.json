@@ -1,0 +1,4 @@
+[
+  "tests/test_feature.py::test_progress_snapshot_known_length",
+  "tests/test_feature.py::test_progress_snapshot_unknown_length"
+]

@@ -1,0 +1,69 @@
+{
+  "task": "task_006",
+  "task_name": "rad-tf/click-context-006",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base": {
+    "feature": {
+      "exit_code": 1,
+      "result": "1 failed, 1 passed"
+    },
+    "regression": {
+      "exit_code": 0,
+      "result": "1 passed"
+    }
+  },
+  "oracle": {
+    "feature": {
+      "exit_code": 0,
+      "result": "2 passed"
+    },
+    "regression": {
+      "exit_code": 0,
+      "result": "1 passed"
+    }
+  },
+  "harbor": {
+    "nop_reward": 0.0,
+    "oracle_reward": 1.0,
+    "nop_job": "results/task_006/nop/2026-12-01__04-45-02",
+    "oracle_job": "results/task_006/oracle/2026-12-01__04-45-39",
+    "exceptions": 0,
+    "nop_reward_path": "results/task_006/nop/2026-12-01__04-45-02/task_006__5h4Dgr4/verifier/reward.txt",
+    "nop_stdout_path": "results/task_006/nop/2026-12-01__04-45-02/task_006__5h4Dgr4/verifier/test-stdout.txt",
+    "nop_result_path": "results/task_006/nop/2026-12-01__04-45-02/task_006__5h4Dgr4/result.json",
+    "nop_trial_log": "results/task_006/nop/2026-12-01__04-45-02/task_006__5h4Dgr4/trial.log",
+    "oracle_reward_path": "results/task_006/oracle/2026-12-01__04-45-39/task_006__gEQ8XYF/verifier/reward.txt",
+    "oracle_stdout_path": "results/task_006/oracle/2026-12-01__04-45-39/task_006__gEQ8XYF/verifier/test-stdout.txt",
+    "oracle_result_path": "results/task_006/oracle/2026-12-01__04-45-39/task_006__gEQ8XYF/result.json",
+    "oracle_trial_log": "results/task_006/oracle/2026-12-01__04-45-39/task_006__gEQ8XYF/trial.log"
+  },
+  "novelty": {
+    "status": "verified absent in inspected scope",
+    "confidence": "medium",
+    "human_review_required": true,
+    "overlap": [
+      "Context.meta",
+      "pass_meta_key",
+      "nested Context metadata inheritance",
+      "Context.to_info_dict excluding metadata"
+    ]
+  },
+  "defects_fixed": [
+    "Corrected reference patch indentation for the include_meta implementation"
+  ],
+  "competition_ready": false,
+  "competition_readiness_limit": "Harbor no-op and oracle both pass; human novelty/API-shape review remains open.",
+  "lint": {
+    "exit_code": 1,
+    "classification": "Harbor shared-verifier configuration warning",
+    "output": "generated_tasks/task_006/task.toml [shared-verifier] Verifier shares the agent sandbox; set verifier.environment_mode = \"separate\", including shared step overrides.",
+    "fix_possible_without_compromise": false,
+    "reason": "Separate verification would remove oracle patch visibility; shared verifier is required for the oracle solve patch to be visible to tests."
+  },
+  "reproducibility": {
+    "same_candidate": "CLICK-P3-006",
+    "same_seed": 6,
+    "result": "deterministic",
+    "comparison": "Task 006 package matched a fresh same-seed generation after aligning patch index metadata"
+  }
+}

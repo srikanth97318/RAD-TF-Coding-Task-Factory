@@ -36,3 +36,17 @@ Phase 3 adds deterministic repository-grounded candidate discovery:
 - `CANDIDATES` remain feature additions or behavior enhancements. Bug fixes, refactors, documentation-only work, credentials, and external-network requirements are excluded.
 - Novelty is explicit. Only candidates absent from the pinned source, tests, docs, and public API inventory may receive `verified absent in inspected scope`.
 - NetworkX remains the relationship representation used by Phase 2. Phase 3 similarity uses deterministic Jaccard and token-overlap features rather than embeddings.
+
+## Task Generation
+
+Phase 4 builds independent Harbor 0.25.x packages in `generated_tasks/`. Reference patches are created only in detached git worktrees. Each package contains an instruction, shared Docker environment, independent pytest oracle, solve script, and test manifest.
+
+## Validation and Evidence
+
+Phase 5 distinguishes three evidence types:
+
+- **Harbor evidence:** actual job and trial `result.json` files, reward files, and logs under `results/`.
+- **Mutation evidence:** deterministic mutants run against focused feature tests in isolated worktrees.
+- **Agent-failure evidence:** a structured extensible framework. It reports unavailable when no non-oracle AI agent was executed.
+
+`rad_tf/validation/engine.py` parses actual Harbor rewards and writes provenance, without manufacturing rewards.

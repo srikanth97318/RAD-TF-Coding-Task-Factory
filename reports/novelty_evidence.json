@@ -205,6 +205,58 @@
       "human_review_required": false,
       "status": "verified absent in inspected scope",
       "task_id": "CLICK-P3-005"
+    },
+    {
+      "base_commit_scope": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "confidence": "medium",
+      "human_review_required": true,
+      "status": "verified absent in inspected scope",
+      "task_id": "CLICK-P3-006",
+      "inspected_files": [
+        "src/click/core.py",
+        "src/click/decorators.py",
+        "tests/test_context.py",
+        "tests/test_info_dict.py",
+        "docs/advanced.md",
+        "docs/api.md"
+      ],
+      "inspected_symbols": [
+        "Context",
+        "Context.meta",
+        "Context.to_info_dict",
+        "Context._meta",
+        "pass_meta_key"
+      ],
+      "similar_existing_behavior": [
+        "Context.meta exposes a shared nested-context metadata mapping.",
+        "pass_meta_key reads individual Context.meta values.",
+        "Context.to_info_dict reports context and command structure but excludes Context.meta.",
+        "Nested contexts inherit or share parent metadata through Context._meta."
+      ],
+      "evidence": [
+        {
+          "absent": false,
+          "matches": [
+            "src/click/core.py",
+            "src/click/decorators.py",
+            "tests/test_context.py"
+          ],
+          "scope": "source, tests, documentation, public API inventory",
+          "term": "include_meta",
+          "finding": "No include_meta argument or metadata snapshot key was found."
+        },
+        {
+          "absent": false,
+          "matches": [
+            "src/click/core.py",
+            "tests/test_context.py"
+          ],
+          "scope": "source and tests",
+          "term": "Context.meta",
+          "finding": "Existing metadata access overlaps conceptually, but it does not implement a deep snapshot in to_info_dict."
+        }
+      ],
+      "assessment": "The exact opt-in deep metadata snapshot is absent. It overlaps substantially with existing Context.meta and pass_meta_key behavior. It adds API convenience and a detached copy for diagnostics, but the practical value and API shape warrant human review. The feature tests verify nested dictionary deep-copy isolation."
     }
   ]
 }

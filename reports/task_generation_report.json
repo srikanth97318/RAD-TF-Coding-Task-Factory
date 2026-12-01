@@ -1,0 +1,105 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "integrity": {
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "package_count": 5,
+    "packages": [
+      {
+        "errors": [],
+        "passed": true,
+        "task": "task_001"
+      },
+      {
+        "errors": [],
+        "passed": true,
+        "task": "task_002"
+      },
+      {
+        "errors": [],
+        "passed": true,
+        "task": "task_003"
+      },
+      {
+        "errors": [],
+        "passed": true,
+        "task": "task_004"
+      },
+      {
+        "errors": [],
+        "passed": true,
+        "task": "task_005"
+      }
+    ],
+    "passed": true,
+    "repository_url": "https://github.com/pallets/click"
+  },
+  "repository_url": "https://github.com/pallets/click",
+  "task_count": 5,
+  "tasks": [
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "base_feature_result": "expected fail",
+      "base_regression_result": "pass",
+      "feature_tests": 2,
+      "patch": "solution/reference.patch",
+      "reference_feature_result": "pass",
+      "reference_regression_result": "pass",
+      "regression_tests": 1,
+      "repository_url": "https://github.com/pallets/click",
+      "source_repository_modified": false,
+      "task": "task_001"
+    },
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "base_feature_result": "expected fail",
+      "base_regression_result": "pass",
+      "feature_tests": 2,
+      "patch": "solution/reference.patch",
+      "reference_feature_result": "pass",
+      "reference_regression_result": "pass",
+      "regression_tests": 1,
+      "repository_url": "https://github.com/pallets/click",
+      "source_repository_modified": false,
+      "task": "task_002"
+    },
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "base_feature_result": "expected fail",
+      "base_regression_result": "pass",
+      "feature_tests": 2,
+      "patch": "solution/reference.patch",
+      "reference_feature_result": "pass",
+      "reference_regression_result": "pass",
+      "regression_tests": 1,
+      "repository_url": "https://github.com/pallets/click",
+      "source_repository_modified": false,
+      "task": "task_003"
+    },
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "base_feature_result": "expected fail",
+      "base_regression_result": "pass",
+      "feature_tests": 2,
+      "patch": "solution/reference.patch",
+      "reference_feature_result": "pass",
+      "reference_regression_result": "pass",
+      "regression_tests": 1,
+      "repository_url": "https://github.com/pallets/click",
+      "source_repository_modified": false,
+      "task": "task_004"
+    },
+    {
+      "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "base_feature_result": "expected fail",
+      "base_regression_result": "pass",
+      "feature_tests": 2,
+      "patch": "solution/reference.patch",
+      "reference_feature_result": "pass",
+      "reference_regression_result": "pass",
+      "regression_tests": 1,
+      "repository_url": "https://github.com/pallets/click",
+      "source_repository_modified": false,
+      "task": "task_005"
+    }
+  ]
+}

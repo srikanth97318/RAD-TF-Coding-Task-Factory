@@ -1,0 +1,123 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..3b67a74 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -29,6 +29,12 @@ else:
+ ExceptionInfo: t.TypeAlias = tuple[type[BaseException], BaseException, TracebackType]
+ 
+ 
++class OutputEvent(t.NamedTuple):
++    stream: str
++    text: str
++    index: int
++
++
+ class EchoingStdin:
+     _input: t.BinaryIO
+     _output: t.BinaryIO
+@@ -121,16 +127,34 @@ class BytesIOCopy(io.BytesIO):
+     """
+ 
+     copy_to: io.BytesIO
++    stream_name: str
++    event_sink: "StreamMixer | None"
+ 
+-    def __init__(self, copy_to: io.BytesIO) -> None:
++    def __init__(
++        self,
++        copy_to: io.BytesIO,
++        stream_name: str = "",
++        event_sink: "StreamMixer | None" = None,
++    ) -> None:
+         super().__init__()
+         self.copy_to = copy_to
++        self.stream_name = stream_name
++        self.event_sink = event_sink
+ 
+     def flush(self) -> None:
+         super().flush()
+         self.copy_to.flush()
+ 
+     def write(self, b: ReadableBuffer) -> int:
++        if self.stream_name and self.event_sink is not None:
++            text = bytes(b).decode("utf-8", "replace")
++            self.event_sink.events.append(
++                OutputEvent(
++                    stream=self.stream_name,
++                    text=text,
++                    index=len(self.event_sink.events),
++                )
++            )
+         self.copy_to.write(b)
+         return super().write(b)
+ 
+@@ -146,11 +170,14 @@ class StreamMixer:
+     output: io.BytesIO
+     stdout: BytesIOCopy
+     stderr: BytesIOCopy
++    events: list[OutputEvent]
+ 
+     def __init__(self) -> None:
+         self.output = io.BytesIO()
+-        self.stdout = BytesIOCopy(copy_to=self.output)
+-        self.stderr = BytesIOCopy(copy_to=self.output)
++        self.events = []
++        self.charset = "utf-8"
++        self.stdout = BytesIOCopy(copy_to=self.output, stream_name="stdout", event_sink=self)
++        self.stderr = BytesIOCopy(copy_to=self.output, stream_name="stderr", event_sink=self)
+ 
+ 
+ class _NamedTextIOWrapper(io.TextIOWrapper):
+@@ -258,6 +285,7 @@ class Result:
+     exit_code: int
+     exception: BaseException | None
+     exc_info: ExceptionInfo | None
++    output_events: tuple[OutputEvent, ...]
+ 
+     def __init__(
+         self,
+@@ -269,6 +297,7 @@ class Result:
+         exit_code: int,
+         exception: BaseException | None,
+         exc_info: ExceptionInfo | None = None,
++        output_events: cabc.Iterable[OutputEvent] = (),
+     ) -> None:
+         self.runner = runner
+         self.stdout_bytes = stdout_bytes
+@@ -278,6 +307,7 @@ class Result:
+         self.exit_code = exit_code
+         self.exception = exception
+         self.exc_info = exc_info
++        self.output_events = tuple(output_events)
+ 
+     @property
+     def output(self) -> str:
+@@ -719,12 +749,20 @@ class CliRunner:
+                     fd_err = cap_err.stop()
+                     if fd_out:
+                         outstreams[0].write(fd_out)
++                        outstreams[0].event_sink.events.append(
++                            OutputEvent("stdout", fd_out.decode(self.charset, "replace"), len(outstreams[0].event_sink.events))
++                        )
+                     if fd_err:
+                         outstreams[1].write(fd_err)
++                        outstreams[1].event_sink.events.append(
++                            OutputEvent("stderr", fd_err.decode(self.charset, "replace"), len(outstreams[1].event_sink.events))
++                        )
+ 
+                 stdout = outstreams[0].getvalue()
+                 stderr = outstreams[1].getvalue()
+                 output = outstreams[2].getvalue()
++                event_sink = getattr(outstreams[0], "event_sink", None)
++                output_events = getattr(event_sink, "events", ())
+ 
+         return Result(
+             runner=self,
+@@ -735,6 +773,7 @@ class CliRunner:
+             exit_code=exit_code,
+             exception=exception,
+             exc_info=exc_info,  # type: ignore
++            output_events=output_events,
+         )
+ 
+     @contextlib.contextmanager

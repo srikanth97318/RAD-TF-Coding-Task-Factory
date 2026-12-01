@@ -1,0 +1,60 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..ec099ab 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -147,6 +147,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_retries: int | None = None,
+ ) -> str: ...
+ 
+ 
+@@ -162,6 +163,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_retries: int | None = None,
+ ) -> V: ...
+ 
+ 
+@@ -176,6 +178,7 @@ def prompt(
+     show_default: bool | str = True,
+     err: bool = False,
+     show_choices: bool = True,
++    max_retries: int | None = None,
+ ) -> V:
+     """Prompts a user for input.  This is a convenience function that can
+     be used to prompt a user for input later.
+@@ -231,6 +234,11 @@ def prompt(
+         Added the `err` parameter.
+ 
+     """
++    if max_retries is not None:
++        if isinstance(max_retries, bool) or not isinstance(max_retries, int):
++            raise TypeError("max_retries must be an integer or None")
++        if max_retries < 0:
++            raise ValueError("max_retries must be non-negative")
+ 
+     def prompt_func(text: str) -> str:
+         f = hidden_prompt_func if hide_input else visible_prompt_func
+@@ -256,7 +264,7 @@ def prompt(
+             confirmation_prompt = _("Repeat for confirmation")
+ 
+         confirmation_prompt = _build_prompt(confirmation_prompt, prompt_suffix)
+-
++    retries = 0
+     while True:
+         while True:
+             value = prompt_func(prompt)
+@@ -273,6 +281,10 @@ def prompt(
+         except UsageError as e:
+             message = _mask_hidden_input(e.message, value) if hide_input else e.message
+             echo(_("Error: {message}").format(message=message), err=err)
++            if max_retries is not None:
++                if retries >= max_retries:
++                    raise UsageError(_("Maximum prompt retries exceeded")) from e
++                retries += 1
+             continue
+         if not confirmation_prompt:
+             return result

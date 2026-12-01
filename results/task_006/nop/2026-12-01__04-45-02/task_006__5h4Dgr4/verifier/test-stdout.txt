@@ -1,0 +1,18 @@
+F.                                                                       [100%]
+=================================== FAILURES ===================================
+_________________ test_to_info_dict_includes_metadata_snapshot _________________
+
+    def test_to_info_dict_includes_metadata_snapshot():
+        cli = click.Command("demo")
+        with click.Context(cli) as ctx:
+            ctx.meta["demo"] = {"version": 1}
+>           info = ctx.to_info_dict(include_meta=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           TypeError: Context.to_info_dict() got an unexpected keyword argument 'include_meta'
+
+/tests/test_feature.py:8: TypeError
+=========================== short test summary info ============================
+FAILED ../../tests/test_feature.py::test_to_info_dict_includes_metadata_snapshot
+1 failed, 1 passed in 0.11s
+.                                                                        [100%]
+1 passed in 0.01s

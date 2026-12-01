@@ -1,0 +1,4 @@
+[
+  "tests/test_feature.py::test_output_events_preserve_interleaved_order",
+  "tests/test_feature.py::test_output_events_empty_output"
+]

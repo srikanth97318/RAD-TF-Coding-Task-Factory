@@ -32,3 +32,14 @@ harbor --version
 ```
 
 Docker must be both installed and running. `python -m rad_tf.cli doctor` reports Docker daemon availability accurately.
+
+## Reproduce full validation
+
+```bash
+python -m rad_tf.cli validate-tasks
+python -m rad_tf.cli run-mutation-lab
+python -m rad_tf.cli generate-final-report
+python -m pytest
+```
+
+Harbor trial results are preserved under `results/task_NNN/nop` and `results/task_NNN/oracle`. Do not synthesize or delete them.

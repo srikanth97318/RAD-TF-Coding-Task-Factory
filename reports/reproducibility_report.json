@@ -1,0 +1,82 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "dependency_versions": {
+    "click": "8.5.1",
+    "harbor": "0.25.0",
+    "networkx": "3.7",
+    "pip": "26.3",
+    "pytest": "9.2.0"
+  },
+  "docker_version": "Docker 29.9.2",
+  "execution_commands": [
+    "harbor run -p generated_tasks/task_NNN -a nop -k 1 -o results/task_NNN/nop --no-delete -y",
+    "harbor run -p generated_tasks/task_NNN -a oracle -k 1 -o results/task_NNN/oracle --no-delete -y"
+  ],
+  "harbor_version": "0.25.0",
+  "license": "BSD-3-Clause",
+  "python_version": "3.14.2",
+  "repository_url": "https://github.com/pallets/click",
+  "tasks": [
+    {
+      "fail_to_pass_sha256": "1a1a9c2b6487cce84df28e26a8f7183550035efa9275d4f4d2d673b714f6ba22",
+      "feature_test_sha256": "8b66f9d61e399c30b56cfaa2bfb6e86f9dd23c06124d2fb77548d8dcbb03d180",
+      "instruction_sha256": "3e1e3af3e1abb1d10af264dc3aa115b5bbbede854d73f44829d8a76548f45b6d",
+      "pass_to_pass_sha256": "402c53581e33569fe7a2ce12fbf36c17d05fa14f499e1a134e8d460aaf3c89d0",
+      "reference_patch_sha256": "12f04a1e93d9a21875187aa632fec46bccf13b5027a1b4f5f8b5430b44e723f0",
+      "regression_test_sha256": "f82d3b9fc70af6549b4a735e180d4dae999dbf4faef9cb3ef1f382ca520dfb1c",
+      "task": "task_001",
+      "task_genome_id": "CLICK-P3-001"
+    },
+    {
+      "fail_to_pass_sha256": "339b5375439c7e762c1b6ce962aeded7f85ec99711c5878367eba0decb8cd0de",
+      "feature_test_sha256": "586082a551ec8db9cfca00a3efd6d436e258507e44447ca51629394c0f6b0f42",
+      "instruction_sha256": "7c7d45342349a29de4eb6ddd81c952e8096425d275a3e6d1fe741b4696a6a819",
+      "pass_to_pass_sha256": "4a76c0ee53f072a4f1c8f17b5b9f92acaa77aeeab38d1ccdec3ceaf3595531ba",
+      "reference_patch_sha256": "487e5498b4cba81c93028d05e5d1cf69ea953c48b53f9b24c8def37d5454f28b",
+      "regression_test_sha256": "6a01c9f7e160f49fe37a0e161d781d864eaebf8bf87b26ec8a299655e2331ca6",
+      "task": "task_002",
+      "task_genome_id": "CLICK-P3-002"
+    },
+    {
+      "fail_to_pass_sha256": "2d5ce3dd5ba0aa47ab7fa9bc8c621928141ea939c451f21c7f49ca807fa866c6",
+      "feature_test_sha256": "637ee56f66ea4ece802ce619c6c05a85b879885fd22a23818901990fec633bf5",
+      "instruction_sha256": "9941307b259be8ee0d566e1ef4e66598fac10bdccbc4f94161341f5af7fbc1d7",
+      "pass_to_pass_sha256": "43b38930e29e246f5df38f3043522cf2a258bf73708978e2599038b6c96f4e95",
+      "reference_patch_sha256": "34e67f96c48554b28156ef546123b1660d92cd8c6729aad49f693e4d2aa79841",
+      "regression_test_sha256": "7f33ed701314debaa83b2e22c19ba260226f23ae8ea4146f7cd1954f375e9a23",
+      "task": "task_003",
+      "task_genome_id": "CLICK-P3-003"
+    },
+    {
+      "fail_to_pass_sha256": "b49ac4d6b58f930cafb081eac7d29588de28abb9f966fbb2738892dbf660f18b",
+      "feature_test_sha256": "a1c2a41cf7947f47382fb1246c71f84a401b567818a77bceed94e00ec39ff596",
+      "instruction_sha256": "1b67f6ed0e71334a2609737d5f12e207b9250c3fed8c7ca6a2a68d7ece1e42ed",
+      "pass_to_pass_sha256": "9297d06dd0b99b120ba4ba1268236039faf8ab89299bdeb6783e0d370941fed5",
+      "reference_patch_sha256": "cc1cf72a4fd0bbbee484a866c2dcd5388931f53a0c1db5ef8eaa89dc3bc6b938",
+      "regression_test_sha256": "20df2f6344de47de133d3fb9033fd792c0a3e458f8682fd5dd680d1da0eacebe",
+      "task": "task_004",
+      "task_genome_id": "CLICK-P3-004"
+    },
+    {
+      "fail_to_pass_sha256": "05184d1af9f99d7282bf542a60f76ae804c782bcc625efb28c9c85adec9f33d1",
+      "feature_test_sha256": "ef830ad93fd3f3c8dbb5806f0e031a60a37718834880527eb89c2e61e978d5d0",
+      "instruction_sha256": "0c6657179d2afdc86c66cb7a7a0e1225b6374a70a6c42a51af4e820b40bc81b0",
+      "pass_to_pass_sha256": "0a79f2429f0d3950adaf51774a6376942398314e71965882f1353a6ed426726f",
+      "reference_patch_sha256": "3b790a74842334cfc5548f2627bfb12abc2354614b368ed1ef3a28b0d6f49d5e",
+      "regression_test_sha256": "33eb38f74ac2f1248c76afdb3128128eb362215a74ae1bdf01d000bcb86255b1",
+      "task": "task_005",
+      "task_genome_id": "CLICK-P3-005"
+    },
+    {
+      "fail_to_pass_sha256": "7476fe85fa9fba7b75f7191d704d088235a99958bcedc7ebc6c04b3978f42dff",
+      "feature_test_sha256": "60046c04dc45ee782aba0b0325b9e45b224ec788468f710d74a5f11c545e01d5",
+      "instruction_sha256": "6c22a4a82dd104492b3892dc0352c121114ec3045d3752d811b8b5ab56306362",
+      "pass_to_pass_sha256": "126c13fa534bef70c03e8918f76dfa01cebb584b95de038ba0770788dc4afbae",
+      "reference_patch_sha256": "83b4f0e0ae435800896dce4fcb57d95b57432698d64b5e00dac8b438e0b4313e",
+      "regression_test_sha256": "7d27530c5ded58ce9fdbc42277ef840e86cf7521c06700d25da1bc1a3cb3eb71",
+      "task": "task_006",
+      "task_genome_id": "CLICK-P3-006"
+    }
+  ],
+  "timestamp": "2026-12-01T04:55:41.826921+00:00"
+}

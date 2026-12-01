@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "results/task_002/nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "generated_tasks/task_002"
+        }
+    ]
+}

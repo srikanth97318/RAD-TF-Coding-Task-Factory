@@ -1,0 +1,4 @@
+[
+  "tests/test_feature.py::test_parameter_resolution_trace_commandline_and_default",
+  "tests/test_feature.py::test_parameter_resolution_trace_default_map"
+]

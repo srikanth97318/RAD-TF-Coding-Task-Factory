@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "generated_tasks/task_003"
+    },
+    "trial_name": "task_003__DrUmVzE",
+    "trials_dir": "results/task_003/oracle/2026-12-01__04-03-34",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6334bcff-b6f7-4b58-95a3-15ed530db7fd"
+}

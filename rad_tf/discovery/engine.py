@@ -113,6 +113,23 @@ CANDIDATES = [
         "novelty_terms": ["ProgressBar snapshot", "progress_snapshot", "snapshot_progress"],
         "risk_score": 3,
     },
+    {
+        "task_id": "CLICK-P3-006",
+        "feature_domain": "context",
+        "problem_statement": "Add an opt-in metadata snapshot to Context.to_info_dict so diagnostic and documentation tools can inspect nested context metadata without exposing it by default.",
+        "expected_behavior": "Context.to_info_dict(include_meta=True) includes an independent copy of Context.meta. The default call remains backward compatible and does not include the metadata key.",
+        "affected_modules": ["src/click/core.py", "tests/test_context.py", "tests/test_info_dict.py"],
+        "affected_symbols": ["Context", "Context.to_info_dict", "Context.meta"],
+        "dependencies": ["Context.meta", "Context.command"],
+        "input_output_patterns": ["default dict call", "include_meta=True", "nested context metadata"],
+        "state_transitions": ["read context metadata -> copy metadata -> add snapshot to info dict"],
+        "business_rules": ["Default output shape remains unchanged", "Metadata snapshot must not mutate Context.meta", "Nested contexts share the existing metadata mapping"],
+        "edge_cases": ["empty metadata", "nested context metadata", "mutable nested metadata values", "unknown include_meta types"],
+        "test_characteristics": ["default shape test", "metadata inclusion test", "snapshot isolation test", "nested context test"],
+        "expected_patch_scope": "Core Context information export plus focused context tests",
+        "novelty_terms": ["include_meta", "to_info_dict metadata snapshot", "Context meta snapshot"],
+        "risk_score": 2,
+    },
 ]
 
 

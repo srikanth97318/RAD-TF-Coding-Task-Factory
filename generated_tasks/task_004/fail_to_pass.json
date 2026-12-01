@@ -1,0 +1,4 @@
+[
+  "tests/test_feature.py::test_prompt_max_retries_stops_after_limit",
+  "tests/test_feature.py::test_prompt_max_retries_rejects_negative"
+]

@@ -1,0 +1,102 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "equivalent_mutants": 0,
+  "limitations": "Mutation testing measures sensitivity to a small deterministic mutant set; it is not proof of correctness.",
+  "mutants_detected": 10,
+  "mutation_detection_rate": 1.0,
+  "surviving_mutants": 0,
+  "tasks": [
+    {
+      "detected": true,
+      "equivalent": false,
+      "mutant": "remove-output-events",
+      "pytest_exit_code": 1,
+      "surviving": false,
+      "task": "task_001",
+      "valid": true
+    },
+    {
+      "detected": true,
+      "equivalent": false,
+      "mutant": "wrong-event-indices",
+      "pytest_exit_code": 1,
+      "surviving": false,
+      "task": "task_001",
+      "valid": true
+    },
+    {
+      "detected": true,
+      "equivalent": false,
+      "mutant": "remove-resolution-trace",
+      "pytest_exit_code": 1,
+      "surviving": false,
+      "task": "task_002",
+      "valid": true
+    },
+    {
+      "detected": true,
+      "equivalent": false,
+      "mutant": "wrong-trace-source",
+      "pytest_exit_code": 1,
+      "surviving": false,
+      "task": "task_002",
+      "valid": true
+    },
+    {
+      "detected": true,
+      "equivalent": false,
+      "mutant": "ascending-completion-order",
+      "pytest_exit_code": 1,
+      "surviving": false,
+      "task": "task_003",
+      "valid": true
+    },
+    {
+      "detected": true,
+      "equivalent": false,
+      "mutant": "accept-invalid-priority",
+      "pytest_exit_code": 1,
+      "surviving": false,
+      "task": "task_003",
+      "valid": true
+    },
+    {
+      "detected": true,
+      "equivalent": false,
+      "mutant": "ignore-retry-limit",
+      "pytest_exit_code": 1,
+      "surviving": false,
+      "task": "task_004",
+      "valid": true
+    },
+    {
+      "detected": true,
+      "equivalent": false,
+      "mutant": "negative-retry-accepted",
+      "pytest_exit_code": 1,
+      "surviving": false,
+      "task": "task_004",
+      "valid": true
+    },
+    {
+      "detected": true,
+      "equivalent": false,
+      "mutant": "zero-progress-percentage",
+      "pytest_exit_code": 1,
+      "surviving": false,
+      "task": "task_005",
+      "valid": true
+    },
+    {
+      "detected": true,
+      "equivalent": false,
+      "mutant": "incorrect-finished-state",
+      "pytest_exit_code": 1,
+      "surviving": false,
+      "task": "task_005",
+      "valid": true
+    }
+  ],
+  "total_mutants_generated": 10,
+  "valid_mutants": 10
+}

@@ -1,0 +1,42 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+________________ test_output_events_preserve_interleaved_order _________________
+
+    def test_output_events_preserve_interleaved_order():
+        @click.command()
+        def cli():
+            click.echo("out-1")
+            click.echo("err-1", err=True)
+            click.echo("out-2")
+    
+        result = CliRunner().invoke(cli)
+    
+        assert result.exit_code == 0
+>       assert result.output_events == (
+               ^^^^^^^^^^^^^^^^^^^^
+            click.testing.OutputEvent("stdout", "out-1\n", 0),
+            click.testing.OutputEvent("stderr", "err-1\n", 1),
+            click.testing.OutputEvent("stdout", "out-2\n", 2),
+        )
+E       AttributeError: 'Result' object has no attribute 'output_events'
+
+/tests/test_feature.py:15: AttributeError
+_______________________ test_output_events_empty_output ________________________
+
+    def test_output_events_empty_output():
+        @click.command()
+        def cli():
+            return None
+    
+        result = CliRunner().invoke(cli)
+>       assert result.output_events == ()
+               ^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'output_events'
+
+/tests/test_feature.py:29: AttributeError
+=========================== short test summary info ============================
+FAILED ../../tests/test_feature.py::test_output_events_preserve_interleaved_order
+FAILED ../../tests/test_feature.py::test_output_events_empty_output - Attribu...
+2 failed in 0.10s
+.                                                                        [100%]
+1 passed in 0.02s
